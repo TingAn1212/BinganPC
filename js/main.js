@@ -9,6 +9,9 @@ const christmasEnd = Date.parse("2027-01-01T00:00:00+08:00");
 if (now >= christmasStart && now < christmasEnd) {
   document.documentElement.classList.add("christmas");
   document.querySelector(".christmas-greeting")?.removeAttribute("hidden");
+  const winterScript = document.createElement("script");
+  winterScript.src = new URL("christmas.js?v=winter-2026", document.currentScript.src);
+  document.head.append(winterScript);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
