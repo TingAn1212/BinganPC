@@ -10,7 +10,7 @@ if (now >= christmasStart && now < christmasEnd) {
   document.documentElement.classList.add("christmas");
   document.querySelector(".christmas-greeting")?.removeAttribute("hidden");
   const winterScript = document.createElement("script");
-  winterScript.src = new URL("christmas.js?v=winter-2026", document.currentScript.src);
+  winterScript.src = new URL("christmas.js?v=winter-2026-2", document.currentScript.src);
   document.head.append(winterScript);
 }
 

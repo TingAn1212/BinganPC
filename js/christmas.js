@@ -130,10 +130,64 @@
     paint.fill();
   }
 
-  const deerBody = new Path2D("M1 19 Q-5 15 -2 12 L6 15 Q13 11 27 14 L34 5 L35 1 L39 5 L47 7 Q51 10 45 12 L39 12 L34 22 Q24 28 7 24 Z");
-  const antlers = new Path2D("M36 5 L32 -3 L35 -8 M33 -2 L28 -5 M38 5 L42 -3 L42 -7 M42 -3 L47 -6");
+  const deerBody = new Path2D("M8 15 Q2 15 0 9 Q5 10 10 12 C18 8 26 15 35 11 Q40 8 43 2 Q38 1 36 -4 Q41 -5 46 -2 Q50 -4 54 -1 L62 4 Q65 7 60 9 L52 8 Q48 11 46 18 C43 27 31 25 23 23 Q16 27 10 22 Q7 19 8 15 Z");
+  const deerChest = new Path2D("M52 7 L60 8 Q55 9 52 8 Q48 11 46 18 Q43 24 37 24 Q41 20 42 15 Q45 9 52 7 Z");
+  const antlers = new Path2D("M49 -2 Q44 -8 44 -16 M45 -9 Q39 -10 38 -15 M44 -13 L48 -17 M51 -2 Q54 -8 53 -17 M53 -9 Q59 -11 60 -16 M53 -13 L50 -17");
+  const deerCollar = new Path2D("M42 5 Q43 10 49 12");
+  const hindLeg = new Path2D("M0 0 L-5 8 L0 17 L3 17");
+  const foreLeg = new Path2D("M0 0 L4 9 L1 18 L4 18");
   const sleigh = new Path2D("M0 14 L14 15 L18 3 L27 3 L29 15 L42 13 Q45 12 46 7 L50 7 Q51 19 43 23 L7 23 Z");
   const runner = new Path2D("M4 28 H43 Q51 28 52 22 M12 22 L10 28 M35 22 L37 28");
+
+  function drawLeg(path, x, y, angle, color) {
+    paint.save();
+    paint.translate(x, y);
+    paint.rotate(angle);
+    paint.strokeStyle = "#493125";
+    paint.lineWidth = 4.4;
+    paint.stroke(path);
+    paint.strokeStyle = color;
+    paint.lineWidth = 2.6;
+    paint.stroke(path);
+    paint.restore();
+  }
+
+  function drawDeer(x, y, phase, lead) {
+    const reach = Math.sin(phase);
+    const gather = Math.cos(phase);
+    paint.save();
+    paint.translate(x, y);
+    drawLeg(hindLeg, 20, 20, -0.3 + reach * 0.75, "#a66d49");
+    drawLeg(foreLeg, 40, 18, -0.25 + gather * 0.8, "#a66d49");
+    drawLeg(hindLeg, 15, 21, 0.3 - reach * 0.75, "#d79c69");
+    drawLeg(foreLeg, 37, 21, -0.25 - gather * 0.8, "#d79c69");
+
+    paint.strokeStyle = "#493125";
+    paint.lineWidth = 3.5;
+    paint.stroke(antlers);
+    paint.strokeStyle = "#f3d5a9";
+    paint.lineWidth = 1.8;
+    paint.stroke(antlers);
+    paint.strokeStyle = "#493125";
+    paint.lineWidth = 2.2;
+    paint.stroke(deerBody);
+    paint.fillStyle = "#d79c69";
+    paint.fill(deerBody);
+    paint.fillStyle = "#f3cb9e";
+    paint.fill(deerChest);
+    paint.strokeStyle = "#a83240";
+    paint.lineWidth = 2.5;
+    paint.stroke(deerCollar);
+    paint.fillStyle = "#ffd97c";
+    paint.fillRect(46, 11, 3, 3);
+    paint.fillStyle = "#38251e";
+    paint.fillRect(53, 1, 2, 2);
+    paint.fillStyle = lead ? "#ff5261" : "#493125";
+    paint.beginPath();
+    paint.arc(62, 5, lead ? 3.3 : 2.2, 0, Math.PI * 2);
+    paint.fill();
+    paint.restore();
+  }
 
   function drawFlyby() {
     const delay = 9;
@@ -143,21 +197,24 @@
     const progress = ((elapsed - delay) % interval) / duration;
     if (progress >= 1) return;
 
-    const trainWidth = 213;
-    const scale = width < 600 ? 0.69 : 0.9;
+    const team = Array.from({ length: 3 }, (_, index) => {
+      const phase = elapsed * 9 + index * 0.95;
+      return { x: 68 + index * 72, y: Math.cos(phase) * 3 - index * 3, phase };
+    });
+    const trainWidth = 280;
+    const scale = width < 600 ? 0.76 : 1;
     const x = (width + trainWidth * scale) * progress - trainWidth * scale;
-    const y = Math.min(height * 0.27, 210) - 36 * Math.sin(progress * Math.PI);
+    const y = (width < 600 ? 99 : 103) - 6 * Math.sin(progress * Math.PI);
     paint.save();
     paint.translate(x, y);
     paint.scale(scale, scale);
-    paint.globalAlpha = 0.86;
     paint.lineCap = "round";
     paint.lineJoin = "round";
     paint.strokeStyle = "#f3cb83";
     paint.lineWidth = 1;
     paint.beginPath();
     paint.moveTo(46, 15);
-    paint.quadraticCurveTo(110, 23, 185, 15);
+    for (const deer of team) paint.lineTo(deer.x + 46, deer.y + 11);
     paint.stroke();
 
     paint.fillStyle = "#be535d";
@@ -170,31 +227,7 @@
     paint.arc(24, 1, 5, 0, Math.PI * 2);
     paint.fill();
 
-    for (let index = 0; index < 3; index++) {
-      paint.save();
-      const stride = Math.sin(elapsed * 9 + index);
-      paint.translate(64 + index * 51, Math.cos(elapsed * 9 + index) * 2 - index * 2);
-      paint.fillStyle = "#f3cb9e";
-      paint.fill(deerBody);
-      paint.strokeStyle = "#f3cb9e";
-      paint.lineWidth = 1.7;
-      paint.stroke(antlers);
-      paint.beginPath();
-      paint.moveTo(10, 22);
-      paint.lineTo(6, 28);
-      paint.lineTo(1 + stride * 5, 31);
-      paint.moveTo(14, 23);
-      paint.lineTo(18, 26);
-      paint.lineTo(10 - stride * 5, 31);
-      paint.moveTo(27, 22);
-      paint.lineTo(37, 26);
-      paint.lineTo(42 + stride * 6, 22);
-      paint.moveTo(31, 21);
-      paint.lineTo(38, 22);
-      paint.lineTo(45 - stride * 5, 18);
-      paint.stroke();
-      paint.restore();
-    }
+    team.forEach(({ x, y, phase }, index) => drawDeer(x, y, phase, index === team.length - 1));
     paint.restore();
   }
 
