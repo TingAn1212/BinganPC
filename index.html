@@ -29,7 +29,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48x48.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=christmas-2026" />
 
   <script type="application/ld+json">
   {
@@ -159,6 +159,16 @@
           <img src="assets/images/logo.png" alt="" width="58" height="58" />
           <span>BingAn <em>PCs</em></span>
         </div>
+        <figure class="christmas-scene" hidden>
+          <div class="christmas-scene__frame">
+            <img class="christmas-scene__image" data-src="assets/images/christmas-workshop.webp" alt="Santa presents a glowing gaming PC beside decorated Christmas trees." width="1680" height="716" />
+            <canvas class="christmas-scene__snow" aria-hidden="true" hidden></canvas>
+          </div>
+          <figcaption class="christmas-scene__controls" hidden>
+            <button type="button" data-snow-burst>❄ Snow burst</button>
+            <button type="button" data-snow-toggle>Pause snow</button>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -377,5 +387,6 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/christmas.js"></script>
 </body>
 </html>
