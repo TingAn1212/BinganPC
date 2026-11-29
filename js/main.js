@@ -2,6 +2,15 @@
    Entry point for site behavior. Keep individual features in separate files
    (see js/modules/) and import or include them here as the site grows. */
 
+// The 2026 Christmas theme ends at midnight on New Year's Day in Singapore.
+const now = Date.now();
+const christmasStart = Date.parse("2026-11-29T00:00:00+08:00");
+const christmasEnd = Date.parse("2027-01-01T00:00:00+08:00");
+if (now >= christmasStart && now < christmasEnd) {
+  document.documentElement.classList.add("christmas");
+  document.querySelector(".christmas-greeting")?.removeAttribute("hidden");
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   // Automatically keep the footer year current.
   const year = document.getElementById("year");

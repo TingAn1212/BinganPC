@@ -608,3 +608,84 @@ a { color: var(--color-gold-light); }
 
 html { -webkit-text-size-adjust: 100%; }
 body { overflow-x: hidden; }
+
+/* ---------- Christmas ---------- */
+.christmas {
+  --christmas-red: #ff8e86;
+  --christmas-green: #82d8b0;
+  --christmas-gold: #f6d88c;
+  --christmas-holly: linear-gradient(90deg, #8b3739, #b99046 50%, #367e64);
+}
+
+.christmas .site-header {
+  border-block-end-color: #594537;
+}
+
+.christmas .site-header::after {
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 9px;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 2.5px 3.5px at 8px 3px, var(--christmas-red) 70%, transparent 100%),
+    radial-gradient(ellipse 2.5px 3.5px at 24px 3px, var(--christmas-gold) 70%, transparent 100%),
+    radial-gradient(ellipse 2.5px 3.5px at 40px 3px, var(--christmas-green) 70%, transparent 100%);
+  background-size: 48px 100%;
+  filter: drop-shadow(0 1px 4px #d4af3766);
+}
+
+.christmas .hero {
+  background:
+    radial-gradient(ellipse at top left, #531d2b66, transparent 56%),
+    radial-gradient(ellipse at top right, #164d3e73, transparent 54%);
+}
+
+.christmas .hero--home {
+  padding-top: clamp(2.4rem, 6vw, 4.5rem);
+}
+
+.christmas-greeting:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  width: fit-content;
+  margin: 0 auto var(--space-3);
+  padding: 0.35rem 0.85rem;
+  border: 1px solid #a87e4e80;
+  border-radius: 999px;
+  background: #241a1b;
+  color: #f8dfb4;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.christmas-greeting::before,
+.christmas-greeting::after {
+  width: 5px;
+  height: 5px;
+  flex: none;
+  content: "";
+  background: var(--christmas-red);
+  transform: rotate(45deg);
+}
+
+.christmas-greeting::after {
+  background: var(--christmas-green);
+}
+
+.christmas .hero-image {
+  border: 2px solid transparent;
+  background: var(--christmas-holly) border-box;
+  box-shadow: -14px 0 48px #731d3138, 14px 0 48px #24674c38;
+}
+
+.christmas .teaser--featured,
+.christmas .product-card--featured {
+  background: linear-gradient(140deg, #1f443a 0%, var(--color-surface-raised) 48%, #352127 100%);
+}
+
+.christmas .site-footer {
+  border-image: var(--christmas-holly) 1;
+}
