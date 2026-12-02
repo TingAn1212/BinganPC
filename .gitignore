@@ -29,3 +29,9 @@ context.txt
 # SEO working documents (planning and change log are local-only)
 SEO Plan.txt
 SEO Changes.md
+
+# Local helper scripts
+hash.py
+
+# Local build ID mappings
+buildID.json
