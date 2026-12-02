@@ -32,6 +32,8 @@ SEO Changes.md
 
 # Local helper scripts
 hash.py
+qr.py
+__pycache__/
 
 # Local build ID mappings
 buildID.json
