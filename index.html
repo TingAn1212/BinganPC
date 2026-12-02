@@ -115,6 +115,34 @@
     ]
   }
   </script>
+
+  <style>
+    .holiday-windows-badge { display: none; }
+    .christmas .holiday-windows-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      margin-top: .9rem;
+      padding: .42rem .85rem .42rem .72rem;
+      border: 1px solid #f98080;
+      border-radius: 2rem;
+      background: linear-gradient(135deg, #b5212b, #8f1924);
+      color: #fff;
+      text-align: left;
+      text-decoration: none;
+      line-height: 1.2;
+      box-shadow: 0 3px 14px #55131c66;
+    }
+    .christmas .holiday-windows-badge:hover { background: #9b1d28; }
+    .holiday-windows-badge:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .holiday-windows-badge strong { display: block; font-size: .85rem; }
+    .holiday-windows-badge small { display: block; margin-top: .16rem; color: #ffe0e0; font-size: .72rem; }
+    .holiday-windows-icon {
+      width: .95rem; height: .95rem; flex: none;
+      background: linear-gradient(90deg, transparent 44%, #a41f29 44% 56%, transparent 56%),
+        linear-gradient(transparent 44%, #a41f29 44% 56%, transparent 56%), #fff;
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -156,6 +184,11 @@
             <a href="products.html" class="btn btn-primary">See the builds</a>
             <a href="contact.html" class="btn btn-outline">Get a quote</a>
           </div>
+          <a class="holiday-windows-badge" href="build.html#windows-activation">
+            <span class="holiday-windows-icon" aria-hidden="true"></span>
+            <span><strong>Free Windows 11 activation</strong><small>Christmas offer · Usually S$155</small></span>
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
         <div class="container hero-media">
           <img class="hero-image" src="assets/images/hero.jpg" alt="Budget gaming PC in Singapore: a DarkFlash DS900M with tempered glass panels and ARGB fans" width="2100" height="900" fetchpriority="high" />
