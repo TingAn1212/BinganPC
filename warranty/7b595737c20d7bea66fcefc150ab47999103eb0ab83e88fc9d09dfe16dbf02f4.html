@@ -1,250 +1,184 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-SG">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Warranty Certificate | BingAn PCs</title>
-  <meta name="description" content="Printable warranty certificate template for a BingAn PCs build. Build ID, date and full PC specification." />
-  <meta name="theme-color" content="#0b0b0d" />
-  <meta name="geo.region" content="SG" />
-  <meta name="geo.placename" content="Singapore" />
-
-  <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" href="/assets/icons/favicon-32x32.png" />
-  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
-  <link rel="stylesheet" href="/css/styles.css" />
-  <link rel="stylesheet" href="/css/certificate.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0d1420">
+  <title>T4-C1 Warranty Certificate | BingAn PCs</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f3f5f9;
+      --muted: #b2bfd0;
+      --gold: #efd28d;
+      --page: #0d1420;
+      --surface: #151f2e;
+      --rule: #364358;
+      font-family: "Trebuchet MS", system-ui, sans-serif;
+      line-height: 1.55;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--ink); }
+    main { width: min(100% - 2rem, 68rem); margin: clamp(1.25rem, 5vw, 4rem) auto 3rem; }
+    h1, h2, h3, p, dl { margin: 0; }
+    h1, h2, h3 { line-height: 1.1; }
+    h2 { font-size: clamp(1.4rem, 3vw, 1.85rem); letter-spacing: -.025em; }
+    h3 { font-size: 1.05rem; }
+    section p { margin-top: .65rem; color: var(--muted); max-width: 64ch; }
+    a { color: var(--gold); text-underline-offset: .22em; overflow-wrap: anywhere; }
+    a:focus-visible { outline: 2px solid var(--gold); outline-offset: .25rem; }
+    .certificate {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr)  minmax(0, .64fr);
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      border-radius: 1.4rem;
+      background: var(--surface);
+    }
+    .certificate-title, .certificate-details { padding: clamp(1.15rem, 4vw, 3rem); }
+    .brand { display: flex; align-items: center; gap: .75rem; font-weight: 700; color: var(--gold); }
+    .brand img { width: 2.65rem; height: 2.65rem; border-radius: 50%; }
+    h1 { margin-top: clamp(1.35rem, 4vw, 3rem); font-size: clamp(2.2rem, 5vw, 4.55rem); letter-spacing: -.055em; }
+    .certificate-details {
+      display: grid;
+      align-content: space-between;
+      gap: 1.4rem;
+      border-inline-start: 1px solid var(--rule);
+      background: #1d2b40;
+      background: radial-gradient(ellipse at top right, #314764, #1d2b40 75%);
+    }
+    dt { color: var(--muted); font-size: .92rem; }
+    dd { margin: .15rem 0 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .expiry { border-bottom: 1px solid var(--rule); padding-bottom: 1.15rem; }
+    .expiry dd {
+      color: var(--gold);
+      font-size: clamp(1.75rem, 3.5vw, 2.9rem);
+      line-height: 1.15;
+      letter-spacing: -.045em;
+    }
+    .certificate-meta { display: flex; flex-wrap: wrap; gap: .75rem 1.6rem; }
+    .coverage-layout, .build-layout, .test-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(1.35rem, 4vw, 3rem);
+    }
+    .coverage-layout, .build-layout { margin-top: clamp(1.6rem, 4vw, 3rem); }
+    .terms section + section { margin-top: 1.65rem; }
+    .support {
+      align-self: start;
+      padding: clamp(1.1rem, 3vw, 1.65rem);
+      border-radius: .8rem;
+      background: var(--surface);
+      border-inline-start: 3px solid var(--gold);
+    }
+    .support-links { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin-top: 1rem; }
+    .build-layout { border-top: 1px solid var(--rule); padding-top: clamp(1.5rem, 4vw, 2.25rem); }
+    table { border-collapse: collapse; width: 100%; margin-top: .6rem; font-size: .94rem; }
+    th, td { border-bottom: 1px solid var(--rule); text-align: left; padding: .46rem 0; vertical-align: top; }
+    th { padding-right: .7rem; color: var(--muted); font-weight: 500; }
+    td { overflow-wrap: anywhere; }
+    .test-grid { grid-template-columns: 1fr; gap: 1.4rem; margin-top: 1rem; }
+    .test-grid td { text-align: right; white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .test-grid p { margin-top: .3rem; font-size: .92rem; }
+    @media (max-width: 43rem) {
+      .certificate, .coverage-layout, .build-layout { grid-template-columns: 1fr; }
+      .certificate-details { border-inline-start: 0; border-top: 1px solid var(--rule); }
+      .certificate-title { padding-bottom: 1.5rem; }
+    }
+    @media print {
+      :root { color-scheme: light; --ink: #151515; --muted: #343434; --page: white; --surface: white; --rule: #a4a4a4; --gold: #63470c; }
+      main { width: 100%; margin: 0; }
+      .certificate-details { background: none; }
+      .certificate, .support, tr { break-inside: avoid; }
+      h2, h3 { break-after: avoid; }
+    }
+  </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="/index.html" class="brand">BingAn <span>PCs</span></a>
-
-      <nav class="nav-toggle" aria-label="Menu toggle">
-        <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">
-          <img src="/assets/images/down arrow.png" alt="" width="16" height="16" class="nav-arrow" />
-        </button>
-      </nav>
-
-      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-        <a href="/index.html">Home</a>
-        <a href="/products.html">Products</a>
-        <a href="/build.html">Build yours</a>
-        <a href="/warranty.html">Warranty</a>
-        <a href="/about.html">About</a>
-        <a href="/guides/index.html">Guides</a>
-        <a href="/contact.html">Contact</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <ol>
-        <li><a href="/index.html">Home</a></li>
-        <li><a href="/warranty.html">Warranty</a></li>
-        <li aria-current="page">Certificate template</li>
-      </ol>
-    </nav>
-
-    <section class="hero hero--compact">
-      <div class="container">
-        <span class="eyebrow">Warranty</span>
-        <h1>Warranty certificate</h1>
+  <main>
+    <header class="certificate">
+      <div class="certificate-title">
+        <p class="brand"><img src="../assets/images/logo.png" width="42" height="42" alt="">BingAn PCs</p>
+        <h1>Your 24-month on-site warranty</h1>
       </div>
-    </section>
-
-    <section class="section section--tight-top">
-      <div class="container narrow">
-        <p class="wt-scroll__hint">Swipe the sheet sideways to see the full table.</p>
-        <div class="wt-scroll">
-        <div class="wt-sheet">
-          <div class="wt-sheet__head">
-            <div>
-              <span class="eyebrow small">BingAn PCs</span>
-              <h2 class="wt-sheet__title">Warranty certificate</h2>
-              <p class="lead" style="margin:0; font-size:0.9rem;">Custom gaming PC · Singapore</p>
-            </div>
-            <div class="wt-sheet__seal" aria-hidden="true">
-              <svg viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="21" stroke="#a8811f" stroke-width="2"/>
-                <path d="M14 24.5l6.5 6.5L34 17.5" stroke="#a8811f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-          </div>
-
-          <div class="wt-meta">
-            <div class="wt-field">
-              <span class="wt-field__label">Build ID</span>
-              <span class="wt-field__value wt-field__value--mono">T4-C1</span>
-              <!-- <span class="wt-field__hint">Printed on the metal warranty card and on the test certificate.</span> -->
-            </div>
-            <div class="wt-field">
-              <span class="wt-field__label">Date</span>
-              <span class="wt-field__value">03/12/2026</span>
-              <span class="wt-field__hint">Day of handover. The warranty term is counted from this date.</span>
-            </div>
-          </div>
-
-          <h3 class="wt-section-title">PC spec</h3>
-          <table class="wt-specs">
-            <thead>
-              <tr>
-                <th scope="col">Component</th>
-                <th scope="col">Part</th>
-                <th scope="col">Remarks</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">CPU</th>
-                <td>AMD Ryzen 7 7800X3D</td>
-                <td><span class="wt-note">-</span></td>
-              </tr>
-              <tr>
-                <th scope="row">GPU</th>
-                <td>Zotac RTX 5070 Ti 16GB</td>
-                <td><span class="wt-note">-</span></td>
-              </tr>
-              <tr>
-                <th scope="row">SSD</th>
-                <td>KIOXIA EXCERIA plus G3 2TB</td>
-                <td><span class="wt-note">-</span></td>
-              </tr>
-              <tr>
-                <th scope="row">RAM</th>
-                <td>Lexar Thor V2 DDR5 32GB (2×16) 6000 CL38</td>
-                <td><span class="wt-note">-</span></td>
-              </tr>
-              <tr>
-                <th scope="row">Motherboard</th>
-                <td>ASRock B850M Challenger WiFi 7 (white)</td>
-                <td><span class="wt-note">-</span></td>
-              </tr>
-              <tr>
-                <th scope="row">Cooler</th>
-                <td>Xastra LC360FS Octant ARGB White</td>
-                <td><span class="wt-note">-</span></td>
-              </tr>
-              <tr>
-                <th scope="row">Case</th>
-                <td>DarkFlash DS900M</td>
-                <td><span class="wt-note">-</span></td>
-              </tr>
-              <tr>
-                <th scope="row">Power supply</th>
-                <td>DeepCool PQ850G 850W Gold ATX 3.1</td>
-                <td><span class="wt-note">-</span></td>
-              </tr>
-              <tr>
-                <th scope="row">Speakers</th>
-                <td>Edifier R20BT</td>
-                <td><span class="wt-note">-</span></td>
-              </tr>
-              <tr>
-                <th scope="row">Additional customisation</th>
-                <td><span class="wt-blank"></span></td>
-                <td><span class="wt-note">-</span></td>
-              </tr>
-            </tbody>
-          </table>
-
-          <h3 class="wt-section-title">Purchase &amp; coverage</h3>
-          <div class="wt-meta">
-            <div class="wt-field">
-              <span class="wt-field__label">Amount paid</span>
-              <span class="wt-field__value">&nbsp;</span>
-              <!-- <span class="wt-field__hint">S$ — total collected, including any warranty cover.</span> -->
-            </div>
-            <div class="wt-field">
-              <span class="wt-field__label">Warranty coverage</span>
-              <span class="wt-field__value wt-checks">
-                <!-- <span class="wt-check"><span class="wt-check__box" aria-hidden="true"></span>6 months</span>
-                <span class="wt-check"><span class="wt-check__box" aria-hidden="true"></span>1 year</span>
-                <span class="wt-check"><span class="wt-check__box" aria-hidden="true"></span>None</span> -->
-                <span class="wt-check">2 years</span>
-              </span>
-              <span class="wt-field__hint">Whole-computer covered, free diagnostic, one replacement per part.</span>
-            </div>
-            <div class="wt-field">
-              <span class="wt-field__label">Expires on</span>
-              <span class="wt-field__value">03/12/2028</span>
-              <!-- <span class="wt-field__hint">Term is counted from the handover date above.</span> -->
-            </div>
-            <div class="wt-field">
-              <span class="wt-field__label">Service contact</span>
-              <span class="wt-field__value wt-field__value--mono">support@binganpc.com <br> +65 85699518</span>
-              <!-- <span class="wt-field__hint">support@binganpc.com · +65 85699518</span> -->
-            </div>
-          </div>
-
-          <h3 class="wt-section-title">Benchmarks</h3>
-          <table class="wt-specs wt-specs--bench">
-            <thead>
-              <tr>
-                <th scope="col">Test</th>
-                <th scope="col">Score</th>
-                <th scope="col">Details</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">FurMark</th>
-                <td><span class="wt-blank"></span></td>
-                <td><span class="wt-note">GPU stress, minutes, peak temperature</span></td>
-              </tr>
-              <tr>
-                <th scope="row">Cinebench · CPU</th>
-                <td><span class="wt-blank"></span></td>
-                <td><span class="wt-note">Single-core score</span></td>
-              </tr>
-              <tr>
-                <th scope="row">Cinebench · GPU</th>
-                <td><span class="wt-blank"></span></td>
-                <td><span class="wt-note">OpenGL / graphics score</span></td>
-              </tr>
-            </tbody>
-          </table>
-
-          <!-- <div class="wt-sign">
-            <div>
-              <div class="wt-sign__line">&nbsp;</div>
-              <p class="wt-sign__caption">Customer signature</p>
-            </div>
-            <div>
-              <div class="wt-sign__line">&nbsp;</div>
-              <p class="wt-sign__caption">BingAn PCs · technician</p>
-            </div>
-          </div> -->
-        </div><!-- /.wt-sheet -->
-        </div><!-- /.wt-scroll -->
-
-        <!-- <div class="wt-toolbar">
-          <button type="button" class="btn btn-primary" onclick="window.print()">Print certificate</button>
-          <a href="/warranty.html" class="btn btn-outline">Warranty terms</a>
+      <dl class="certificate-details">
+        <div class="expiry"><dt>Covered through</dt><dd><time datetime="2028-12-03">3 Dec 2028</time></dd></div>
+        <div class="certificate-meta">
+          <div><dt>Build ID</dt><dd>T4-C1</dd></div>
+          <div><dt>Handover</dt><dd><time datetime="2026-12-03">3 Dec 2026</time></dd></div>
         </div>
-
-        <p class="footnote">Keep this with the machine. A claim starts with the build ID, so it tells us what's inside without you opening anything.</p> -->
+      </dl>
+    </header>
+    <div class="coverage-layout">
+      <div class="terms">
+        <section aria-labelledby="coverage">
+          <h2 id="coverage">What’s included</h2>
+          <p>Bingan PC’s covers your PC from handover on 3 December 2026 through 3 December 2028, inclusive.</p>
+          <p>You get free home visits by appointment for diagnosis and troubleshooting. We cover faults in our assembly and failures of parts we supplied under normal use, such as faulty RAM. Bingan PC’s handles covered repairs and arranges any necessary supplier or manufacturer returns.</p>
+        </section>
+        <section aria-labelledby="exclusions">
+          <h2 id="exclusions">Accidental damage and modifications</h2>
+          <p>The warranty excludes damage caused by accidents, misuse, tampering or modifications. For example, if a panel cracks during a move, we assess an unrelated SSD fault separately.</p>
+          <p>Your rights under Singapore law are unaffected.</p>
+        </section>
       </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p><span class="brand-footer">BingAn <span>PCs</span></span> · &copy; <span id="year"></span> All rights reserved.</p>
-      <nav class="footer-nav" aria-label="Footer navigation">
-        <a href="/products.html">Products</a>
-        <a href="/build.html">Build yours</a>
-        <a href="/warranty.html">Warranty</a>
-        <a href="/about.html">About</a>
-        <a href="/guides/index.html">Guides</a>
-        <a href="/contact.html">Contact</a>
-      </nav>
+      <section class="support" aria-labelledby="support">
+        <h2 id="support">Request service</h2>
+        <p>Message us in your original order chat or email <a href="mailto:support@binganpc.com?subject=Warranty%20service%20%E2%80%94%20T4-C1">support@binganpc.com</a> with build ID <strong>T4-C1</strong> and a description of what’s happening. We’ll arrange the visit, explain what we find and agree on the next step with you. If the PC needs bench work or a part needs to go back to a supplier, we’ll coordinate it and keep you updated.</p>
+        <div class="support-links">
+          <a href="mailto:support@binganpc.com?subject=Warranty%20service%20%E2%80%94%20T4-C1">support@binganpc.com</a>
+          <a href="tel:+6585699518">+65 8569 9518</a>
+        </div>
+      </section>
     </div>
-  </footer>
 
-  <script src="/js/main.js"></script>
+    <div class="build-layout">
+      <section aria-labelledby="specs">
+        <h2 id="specs">Your build</h2>
+        <table aria-labelledby="specs">
+          <tbody>
+            <tr><th scope="row">CPU</th><td>AMD Ryzen 7 7800X3D</td></tr>
+            <tr><th scope="row">GPU</th><td>Zotac RTX 5070 Ti 16GB</td></tr>
+            <tr><th scope="row">SSD</th><td>KIOXIA EXCERIA plus G3 2TB</td></tr>
+            <tr><th scope="row">RAM</th><td>Lexar Thor V2 DDR5 32GB (2×16) 6000 CL38</td></tr>
+            <tr><th scope="row">Motherboard</th><td>ASRock B850M Challenger WiFi 7 (white)</td></tr>
+            <tr><th scope="row">Cooler</th><td>Xastra LC360FS Octant ARGB White</td></tr>
+            <tr><th scope="row">Case</th><td>DarkFlash DS900M</td></tr>
+            <tr><th scope="row">Power supply</th><td>DeepCool PQ850G 850W Gold ATX 3.1</td></tr>
+            <tr><th scope="row">Speakers</th><td>Edifier R20BT</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section aria-labelledby="benchmarks">
+        <h2 id="benchmarks">Benchmark results</h2>
+        <div class="test-grid">
+          <div>
+            <h3 id="cinebench">Maxon Cinebench 2026</h3>
+            <table aria-labelledby="cinebench">
+              <tbody>
+                <tr><th scope="row">GPU</th><td>93,128 pts</td></tr>
+                <tr><th scope="row">CPU multi-thread</th><td>3,117 pts</td></tr>
+                <tr><th scope="row">CPU single-thread</th><td>424 pts</td></tr>
+                <tr><th scope="row">MP ratio</th><td>7.34×</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h3 id="furmark">FurMark 2</h3>
+            <p>60-second run at 1440p · Passed</p>
+            <table aria-labelledby="furmark">
+              <tbody>
+                <tr><th scope="row">Score</th><td>13,204 pts</td></tr>
+                <tr><th scope="row">Frame rate</th><td>219 FPS</td></tr>
+                <tr><th scope="row">Peak GPU core temperature</th><td>71°C</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
 </body>
 </html>

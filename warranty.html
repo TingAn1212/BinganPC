@@ -41,6 +41,7 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="css/warranty.css?v=1" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -67,157 +68,80 @@
     </div>
   </header>
 
-  <main id="main">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <ol>
-        <li><a href="index.html">Home</a></li>
-        <li aria-current="page">Warranty</li>
-      </ol>
-    </nav>
-
-    <section class="hero hero--compact">
-      <div class="container">
-        <span class="eyebrow">Warranty</span>
-        <h1>Warranty and testing</h1>
-        <!-- <p class="lead">Every machine is stress-tested before it leaves, and arrives with a laser-etched metal card that opens its own test certificate.</p> -->
-         <p class="lead">Every machine is stress-tested before it leaves.</p>
+  <main id="main" class="warranty-page">
+    <section class="warranty-hero container">
+      <div class="warranty-intro">
+        <h1>Warranty<br />&amp; support</h1>
+        <p>Check your build’s coverage, compare warranty plans or get help with a fault.</p>
+        <div class="warranty-actions"><a class="btn btn-primary" href="contact.html">Get support</a>
+          <a href="#certificate-heading">Find your certificate</a></div>
       </div>
+      <figure class="warranty-photo">
+        <img src="assets/images/builds/budget-gaming-pc-singapore-internals.jpg" alt="Inside a BingAn gaming PC, showing the graphics card and cooler" width="900" height="1200" fetchpriority="high" />
+      </figure>
+      <aside class="warranty-access" aria-labelledby="certificate-heading">
+        <h2 id="certificate-heading">Your warranty certificate</h2>
+        <p>Scan the QR code on your warranty card or open the link we gave you at handover. Your certificate shows your coverage dates, parts and any recorded test results.</p>
+        <a href="contact.html">Need help finding your certificate?</a>
+      </aside>
     </section>
 
-    <section class="section section--tight-top">
-      <div class="container">
-        <div class="split-2">
-          <article class="panel">
-            <h3 class="panel__title">With warranty</h3>
-            <ul class="checklist">
-              <li>Covers every part of the computer</li>
-              <li>Free diagnostic at our bench. We tell you what broke.</li>
-              <li>One replacement per part, within the term</li>
-              <li>Six months or one year, counted from the day we hand it over</li>
-            </ul>
-          </article>
-          <article class="panel panel--muted">
-            <h3 class="panel__title">Without warranty</h3>
-            <ul class="checklist checklist--dim">
-              <li>S$50 diagnostic fee at our bench if anything happens</li>
-              <li>Parts replaced at cost, on top of the diagnostic</li>
-              <li>Ask at any time</li>
-            </ul>
-          </article>
+    <section class="warranty-plans" aria-labelledby="plans">
+      <div class="container warranty-layout">
+        <div>
+          <h2 id="plans">Warranty plans</h2>
+          <p>Optional cover for assembly faults and failures of the parts we supplied under normal use.</p>
         </div>
-
-        <div class="table-scroll" style="margin-top: var(--space-4);">
-          <table class="compare">
-            <thead>
-              <tr>
-                <th scope="col">Cover</th>
-                <th scope="col">Price</th>
-                <th scope="col">What you get</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">6 months</th><td class="price-cell">S$80</td><td>Whole-computer cover, free diagnostic, one replacement per part</td></tr>
-              <tr><th scope="row">1 year</th><td class="price-cell">S$150</td><td>The same cover for twice as long</td></tr>
-              <tr><th scope="row">No warranty</th><td>S$50 per diagnostic</td><td>Parts replaced at cost. Ask at any time.</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="footnote">One price for every tier. Add it while configuring a build or ask for it after. See the <a href="products.html">tier prices</a>.</p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container narrow">
-        <div class="section-head">
-          <span class="eyebrow">Diagnostics</span>
-          <h2>Bench or doorstep</h2>
-          <p class="lead">A diagnostic is free with a warranty. A home visit adds S$25 to any diagnostic.</p>
-        </div>
-        <div class="split-2">
-          <article class="panel">
-            <h3 class="panel__title">At our bench</h3>
-            <p>A diagnostic is free with a warranty. A standalone diagnostic is S$50. Bring the machine in or send it to us. We'll tell you what failed before quoting parts.</p>
-          </article>
-          <article class="panel panel--muted">
-            <h3 class="panel__title">At your home</h3>
-            <p>A home visit adds S$25 to every diagnostic. We come to you, check the machine in place and talk you through what we find.</p>
-          </article>
+        <div>
+          <dl class="warranty-rates">
+            <div><dt>6 months</dt><dd>S$80</dd></div>
+            <div><dt>1 year</dt><dd>S$150</dd></div>
+          </dl>
+          <p>Both plans start at handover and include free bench diagnosis and one replacement per covered part during the term, with the same model or better. Check your order or certificate for any additional coverage agreed for your build.</p>
+          <a href="build.html">Configure a PC</a>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Before it reaches you</span>
-          <h2>What every machine goes through</h2>
-          <p class="lead">This is the part most sellers skip. It's also why the failure numbers look the way they do.</p>
+    <div class="container">
+      <section class="warranty-section warranty-layout" aria-labelledby="claim">
+        <div>
+          <h2 id="claim">Make a claim</h2>
+          <a href="contact.html">Contact BingAn PCs</a>
         </div>
-
-        <ol class="steps">
-          <li class="step">
-            <span class="step__num">01</span>
-            <h3>Bench test</h3>
-            <p>Every part is checked on its own before it goes into a machine. We only fit cards that pass.</p>
-          </li>
-          <li class="step">
-            <span class="step__num">02</span>
-            <h3>FurMark</h3>
-            <p>GPU under sustained load, watching for artefacts, fan behaviour and temperature creep that only shows up after minutes.</p>
-          </li>
-          <li class="step">
-            <span class="step__num">03</span>
-            <h3>Cinebench</h3>
-            <p>CPU under all-core load, so a bad mount or a throttling cooler shows up before you're the one who finds it.</p>
-          </li>
-          <li class="step">
-            <span class="step__num">04</span>
-            <h3>Game test</h3>
-            <p>We install and run free titles to check real-world frame rates. Paid games will require you to provide an account in order to test the game.</p>
-          </li>
+        <ol class="warranty-steps">
+          <li><strong>Send your build ID and symptoms.</strong> Include when the problem started and any photos or error messages.</li>
+          <li><strong>We diagnose the fault.</strong> We explain what we find, what your cover includes and whether we need the PC at our bench.</li>
+          <li><strong>We arrange the repair.</strong> We handle covered repairs and any supplier returns, then arrange return and setup if we took in your PC.</li>
         </ol>
+      </section>
 
-        <div class="cert-card">
-          <div class="cert-card__seal" aria-hidden="true">
-            <svg viewBox="0 0 48 48" fill="none">
-              <circle cx="24" cy="24" r="21" stroke="#a8811f" stroke-width="2"/>
-              <path d="M14 24.5l6.5 6.5L34 17.5" stroke="#a8811f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <!-- <div>
-            <h3>A metal card with a test certificate</h3>
-            <p>Every build ships with a <strong>laser-etched metal warranty card</strong>. Scan the QR code on it and you get that machine's <strong>test certificate</strong> — its own FurMark, Cinebench and game scores, the parts list, the build ID and the dates. The QR code opens the certificate for that machine.</p>
-          </div> -->
+      <section class="warranty-section warranty-layout" aria-labelledby="fees">
+        <div>
+          <h2 id="fees">Diagnostic fees</h2>
+          <p>We confirm paid work with you before proceeding. We quote any replacement parts at cost.</p>
         </div>
-      </div>
-    </section>
+        <dl class="warranty-fees">
+          <div><dt>Bench diagnostic under a plan</dt><dd>Included</dd></div>
+          <div><dt>Standalone bench diagnostic</dt><dd>S$50</dd></div>
+          <div><dt>Home visit where a visit fee applies</dt><dd>+ S$25</dd></div>
+        </dl>
+      </section>
 
-    <section class="section">
-      <div class="container narrow">
-        <div class="section-head">
-          <span class="eyebrow">If something goes wrong</span>
-          <h2>How a claim works</h2>
+      <section class="warranty-section warranty-layout" aria-labelledby="terms">
+        <h2 id="terms">Coverage details</h2>
+        <div class="warranty-details">
+          <details>
+            <summary>Accidental damage and modifications</summary>
+            <p>Accidents, misuse, tampering and modifications are excluded where they caused the damage being claimed. We assess unrelated faults separately.</p>
+          </details>
+          <details>
+            <summary>Singapore consumer rights</summary>
+            <p>Optional warranty cover is in addition to your statutory rights.</p>
+          </details>
         </div>
-        <ul class="checklist checklist--wide">
-          <li><strong>Message us with the build ID</strong> — it's on the card, and it tells us what's inside without you opening anything. Your term starts on the delivery date printed there.</li>
-          <li><strong>We diagnose it</strong> — free with a warranty. A standalone diagnostic is S$50. A home visit adds S$25. We tell you exactly what failed.</li>
-          <li><strong>We replace the part</strong> — one replacement per part within the term, using the same model or better.</li>
-          <li><strong>Delivered back and set up</strong> — the same way it arrived the first time.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section section-cta">
-      <div class="container cta">
-        <span class="eyebrow">Questions</span>
-        <h2>Not sure which cover you need?</h2>
-        <p class="lead">Tell us how you'll use the machine. We'll help you choose the right cover.</p>
-        <div class="hero-actions">
-          <a href="contact.html" class="btn btn-primary btn-lg">Ask us</a>
-          <a href="build.html" class="btn btn-outline btn-lg">Build yours</a>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
