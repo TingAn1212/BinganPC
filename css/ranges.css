@@ -1,0 +1,21 @@
+/* Range colors and marks are shared by Compare PCs and Build Yours. */
+.range--biscuit {
+  --range-color: #ffbd51;
+  --range-font: Georgia, serif;
+}
+.range--eclair {
+  --range-color: #c68fdd;
+  --range-style: italic;
+}
+.range--macaroon { --range-color: #94e8ba; }
+
+:is(.range, .pc-range) {
+  --range-radius: var(--radius);
+  --range-border: color-mix(in srgb, var(--range-color) 30%, var(--color-surface));
+}
+.range-mark {
+  display: block;
+  width: clamp(1.65rem, 3.2vw, 2.4rem);
+  height: auto;
+  flex: none;
+}

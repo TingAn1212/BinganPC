@@ -1,141 +1,237 @@
-/* BingAn PCs — configurator.js
-   Prices mirror the `New Pricing` tab in the resale workbook (2026-11-20):
-   tiers 900 / 1,050 / 1,300 · 500GB −40 · RGB +30 · DS900M +25 (Tier 1 only) ·
-   Aqua Uno has no price change on Tiers 2 and 3 · monitor 165 · Windows S$155,
-   free during the Holiday Sale. Warranty: 6 months S$80 / 1 year S$150, the
-   same on every tier. If the tab changes, these numbers change with it. */
-
-const TIERS = {
-  "1": { name: "Tier 1 · Everyday", price: 900, spec: "RTX 3060 · Ryzen 5 3600 · 16GB · 1TB",
-         case: "Aqua Uno", warranty: { "6m": 80, "12m": 150 } },
-  "2": { name: "Tier 2 · Performance", price: 1050, spec: "RTX 3070 · Ryzen 5 5600 · 16GB · 1TB",
-         case: "DarkFlash DS900M", warranty: { "6m": 80, "12m": 150 } },
-  "3": { name: "Tier 3 · Enthusiast", price: 1300, spec: "RTX 3080 · Ryzen 5 5600X · 16GB · 1TB",
-         case: "DarkFlash DS900M", warranty: { "6m": 80, "12m": 150 } },
-};
-
-const MONITOR_PRICE = 165;
-const WINDOWS_PRICE = 155;
-const WINDOWS_SALE_TEXT = "Free (Holiday Sale)";
-const CASE_UPGRADE = 25; // Tier 1 -> DS900M; Aqua Uno stays same price on Tiers 2 and 3
-
-const money = (n) => (n < 0 ? `−S$${Math.abs(n)}` : `S$${n.toLocaleString("en-SG")}`);
-
-document.addEventListener("DOMContentLoaded", () => {
+/* Build your own estimator. Prices and specs come from build-catalog.js. */
+(() => {
   const form = document.getElementById("config");
   if (!form) return;
 
-  const list = document.getElementById("summary-list");
-  const totalEl = document.getElementById("summary-total");
-  const caseHint = document.getElementById("case-hint");
-  const w6 = document.getElementById("warranty-6m");
-  const w12 = document.getElementById("warranty-12m");
-  const copyBtn = document.getElementById("copy-spec");
+  const catalog = BUILD_CATALOG;
+  const models = document.getElementById("models");
+  const upgrades = document.getElementById("upgrades");
+  const summaryModel = document.getElementById("summary-model");
+  const summaryList = document.getElementById("summary-list");
+  const summaryTotal = document.getElementById("summary-total");
+  const title = document.getElementById("configure-title");
   const copyNote = document.getElementById("copy-note");
-
-  const val = (name) => {
-    const el = form.querySelector(`input[name="${name}"]:checked`);
-    return el ? el.value : null;
+  const manualCopy = document.getElementById("manual-copy");
+  const names = { biscuit: "Biscuit", eclair: "Éclair", macaroon: "Macaroon" };
+  let monitorId = "";
+  const memory = Object.fromEntries(Object.keys(names).map((range) => [range, { model: 0 }]));
+  const priceFormat = new Intl.NumberFormat("en-SG", { maximumFractionDigits: 2 });
+  const money = (cents) => `S$${priceFormat.format(Math.abs(cents) / 100)}`;
+  const delta = (cents) => `${cents < 0 ? "−" : "+"}${money(cents)}`;
+  const range = () => form.elements.range.value;
+  const state = () => memory[range()];
+  const labels = (build) => [build.cpu, build.ram, build.storage];
+  const biscuitCase = (alternate = false) => {
+    const model = state().model;
+    return catalog.biscuit.cases[alternate ? Number(model === 0) : model];
   };
 
-  function current() {
-    const tier = val("tier") || "1";
-    const t = TIERS[tier];
-    const warn = val("warranty") || "none";
-    // Tier 1 ships in the Aqua Uno; the DS900M is a S$25 upgrade. Tiers 2 and 3
-    // ship in the DS900M and can switch to the Aqua Uno at the same price.
-    const isTier1 = tier === "1";
-    const altCase = val("case") === "alt";
-    const caseDelta = altCase && isTier1 ? CASE_UPGRADE : 0;
-    const caseName = altCase ? (isTier1 ? "DarkFlash DS900M" : "Aqua Uno") : t.case;
-    const warnAmount = warn === "none" ? 0 : t.warranty[warn];
+  for (const [family, builds] of Object.entries(catalog.builds)) {
+    const price = document.querySelector(`[data-from="${family}"]`);
+    price.append("From ");
+    const strong = document.createElement("strong");
+    strong.textContent = money(Math.min(...builds.map((build) => build.price)));
+    price.append(strong);
+  }
 
-    const lines = [
-      { label: "Base", value: t.name, amount: t.price, isBase: true },
-      { label: "Storage", value: val("storage") === "500gb" ? "500GB NVMe" : "1TB NVMe",
-        amount: val("storage") === "500gb" ? -40 : 0 },
-      { label: "Lighting", value: val("lighting") === "rgb" ? "RGB sync" : "Standard lighting",
-        amount: val("lighting") === "rgb" ? 30 : 0 },
-      { label: "Case", value: caseName, amount: caseDelta },
-      { label: "Monitor", value: val("monitor") === "yes" ? '27" 1440p 180Hz' : "None",
-        amount: val("monitor") === "yes" ? MONITOR_PRICE : 0 },
-      { label: "Warranty",
-        value: warn === "none" ? "None — S$50 diagnostic if needed" : warn === "6m" ? "6 months" : "1 year",
-        amount: warnAmount },
-      { label: "Windows", value: val("windows") === "yes" ? "Windows 11 activation" : "Not included",
-        amount: 0,
-        struck: val("windows") === "yes" ? WINDOWS_PRICE : null,
-        sale: val("windows") === "yes" ? WINDOWS_SALE_TEXT : null },
+  function renderModels() {
+    title.textContent = `Configure your ${names[range()]}`;
+    models.replaceChildren(...catalog.builds[range()].map((build, index) => {
+      const label = document.createElement("label");
+      label.className = "model";
+      label.innerHTML = '<input type="radio" name="model"><span><strong></strong><small></small></span><strong></strong>';
+      const input = label.querySelector("input");
+      input.value = index;
+      input.checked = state().model === index;
+      label.querySelector("span strong").textContent = build.name === build.gpu
+        ? build.gpu
+        : `${build.name} · ${build.gpu}`;
+      label.querySelector("small").textContent = labels(build).join(" · ");
+      label.lastElementChild.textContent = money(build.price);
+      return label;
+    }));
+  }
+
+  function options() {
+    if (range() === "biscuit") {
+      const biscuit = catalog.biscuit;
+      const model = state().model;
+      const choices = [
+        { name: "storage", label: "Switch to 500GB NVMe", amount: biscuit.storage },
+        { name: "case", label: `Switch to ${biscuitCase(true)}`, hint: `${biscuitCase()} comes standard.`, amount: biscuit.caseDeltas[model] },
+      ];
+      if (model === 0) choices.push({ name: "rgb", label: "RGB sync service", amount: biscuit.rgb });
+      if (model === 1) choices.push({ name: "cooler", label: "Upgrade to liquid cooling", amount: biscuit.aio });
+      return choices;
+    }
+    return [
+      { name: "storage", label: "Upgrade to 2TB NVMe", amount: catalog.ddr5Upgrades.storage },
+      { name: "ram", label: "Upgrade to 32GB DDR5", amount: catalog.ddr5Upgrades.ram },
     ];
-    return { tier: t, lines, total: lines.reduce((s, l) => s + l.amount, 0) };
   }
 
-  function render() {
-    const { tier, lines, total } = current();
-
-    list.innerHTML = lines
-      .map((l) => {
-        const delta = l.sale
-          ? `<s class="price-was">${money(l.struck)}</s> <span class="sale-text">${l.sale}</span>`
-          : !l.amount ? "" : l.isBase ? money(l.amount) : `${l.amount > 0 ? "+" : ""}${money(l.amount)}`;
-        return `<li><span>${l.label}</span><b>${l.value}</b>${delta ? `<i>${delta}</i>` : ""}</li>`;
-      })
-      .join("");
-    totalEl.textContent = money(total);
-
-    const t = TIERS[val("tier") || "1"];
-    if (w6) w6.textContent = `+${money(t.warranty["6m"])}`;
-    if (w12) w12.textContent = `+${money(t.warranty["12m"])}`;
-
-    if (caseHint) {
-      const tier1 = val("tier") === "1";
-      const stock = document.getElementById("case-stock");
-      const alt = document.getElementById("case-alt");
-      if (stock) stock.innerHTML = tier1
-        ? "Aqua Uno<em>included</em>"
-        : "DarkFlash DS900M<em>included</em>";
-      if (alt) alt.innerHTML = tier1
-        ? "DarkFlash DS900M<em>+S$25</em>"
-        : "Aqua Uno<em>your pick</em>";
-      if (caseHint) caseHint.textContent = tier1
-        ? "Tier 1 ships in the Aqua Uno — the DS900M is +S$25."
-        : "Tiers 2 and 3 ship in the DS900M — the Aqua Uno is also available at the same price.";
+  function renderOptions() {
+    upgrades.replaceChildren();
+    const choices = options();
+    if (choices.length) {
+      const group = document.createElement("fieldset");
+      group.className = "build-options__group";
+      group.innerHTML = "<legend>Customise your build</legend>";
+      for (const choice of choices) {
+        const label = document.createElement("label");
+        label.className = "build-extra";
+        label.innerHTML = '<input type="checkbox"><span><strong></strong><small></small></span><span></span>';
+        const input = label.querySelector("input");
+        input.name = choice.name;
+        input.checked = Boolean(state()[choice.name]);
+        label.querySelector("strong").textContent = choice.label;
+        label.querySelector("small").textContent = choice.hint || "";
+        label.lastElementChild.textContent = delta(choice.amount);
+        group.append(label);
+      }
+      upgrades.append(group);
     }
-    if (copyNote) copyNote.hidden = true;
-  }
 
-  function specText() {
-    const { tier, lines, total } = current();
-    const body = lines
-      .map((l) => {
-        const suffix = l.sale
-          ? ` (${money(l.struck)} — ${l.sale})`
-          : l.amount && !l.isBase ? ` (${l.amount > 0 ? "+" : ""}${money(l.amount)})` : "";
-        return `- ${l.label}: ${l.value}${suffix}`;
-      })
-      .join("\n");
-    return `Hi BingAn PCs, I'd like this build:\n\n${body}\n\nEstimated total: ${money(total)}\n\n(${tier.spec})`;
-  }
-
-  form.addEventListener("change", render);
-  form.addEventListener("input", render);
-
-  copyBtn?.addEventListener("click", async () => {
-    const text = specText();
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      ta.remove();
+    const coverage = document.createElement("fieldset");
+    coverage.className = "build-options__group";
+    coverage.innerHTML = "<legend>Warranty</legend>";
+    if (range() === "biscuit") {
+      for (const [index, labelText] of ["1 week included", "6 months", "1 year"].entries()) {
+        const label = document.createElement("label");
+        label.className = "build-extra";
+        label.innerHTML = '<input type="radio" name="warranty"><strong></strong><span></span>';
+        const input = label.querySelector("input");
+        input.value = index;
+        input.checked = (state().warranty || 0) === index;
+        label.querySelector("strong").textContent = labelText;
+        label.lastElementChild.textContent = index ? delta(catalog.biscuit.warranty[index - 1]) : "Free";
+        coverage.append(label);
+      }
+      const hint = document.createElement("p");
+      hint.className = "build-hint";
+      hint.textContent = `Bench diagnosis is ${money(catalog.biscuit.diagnostics)} outside warranty.`;
+      coverage.append(hint);
+    } else {
+      const hint = document.createElement("p");
+      hint.className = "build-hint";
+      hint.textContent = range() === "macaroon"
+        ? "Includes two years of full BingAn PCs warranty from handover."
+        : "Includes one week of free warranty from handover. Ask about longer coverage in your quote.";
+      coverage.append(hint);
     }
-    if (copyNote) copyNote.hidden = false;
+    upgrades.append(coverage);
+
+    const display = document.createElement("fieldset");
+    display.className = "build-options__group";
+    display.innerHTML = "<legend>Monitor</legend>";
+    const monitors = [{ id: "", label: "Use my own monitor", price: 0 }, ...catalog.monitors];
+    for (const monitor of monitors) {
+      const label = document.createElement("label");
+      label.className = "build-extra";
+      label.innerHTML = '<input type="radio" name="monitor"><strong></strong><span></span>';
+      const input = label.querySelector("input");
+      input.value = monitor.id;
+      input.checked = monitor.id === monitorId;
+      label.querySelector("strong").textContent = monitor.label;
+      label.lastElementChild.textContent = monitor.price ? delta(monitor.price) : money(0);
+      display.append(label);
+    }
+    upgrades.append(display);
+  }
+
+  function currentBuild() {
+    const selected = state();
+    const build = catalog.builds[range()][selected.model];
+    const active = options().filter((option) => selected[option.name]);
+    const picked = (name) => active.some((option) => option.name === name);
+    const specs = [
+      build.gpu,
+      build.cpu,
+      picked("ram") ? "32GB DDR5" : build.ram,
+      picked("storage") ? (range() === "biscuit" ? "500GB NVMe" : "2TB NVMe") : build.storage,
+    ];
+    specs.push(range() === "biscuit" ? biscuitCase(picked("case")) : catalog.standardCases[range()]);
+    if (range() === "eclair") specs.push("240mm AIO liquid cooling");
+    if (range() === "macaroon") specs.push("360mm LCD AIO liquid cooling");
+    const includedWarranty = "Free one-week warranty included";
+    let warranty = includedWarranty;
+    let warrantyCost = 0;
+    if (range() === "macaroon") warranty = "2-year BingAn PCs warranty included";
+    if (range() === "biscuit") {
+      const term = selected.warranty || 0;
+      warranty = [includedWarranty, "6-month warranty", "1-year warranty"][term];
+      warrantyCost = term ? catalog.biscuit.warranty[term - 1] : 0;
+    }
+    const lines = [
+      specs.join(" · "),
+      ...active.map((option) => `${option.label} (${delta(option.amount)})`),
+      warrantyCost ? `${warranty} (${delta(warrantyCost)})` : warranty,
+    ];
+    const monitor = catalog.monitors.find((option) => option.id === monitorId);
+    if (monitor) lines.push(`${monitor.label} (${delta(monitor.price)})`);
+    if (form.elements.windows.checked) lines.push("Free Windows 11 activation");
+    const total = active.reduce((amount, option) => amount + option.amount, build.price + warrantyCost + (monitor?.price ?? 0));
+    return { name: `${names[range()]} ${build.name}`, lines, total };
+  }
+
+  function renderSummary() {
+    const { name, lines, total } = currentBuild();
+    summaryModel.textContent = name;
+    summaryList.replaceChildren(...lines.map((line) => {
+      const item = document.createElement("li");
+      item.textContent = line;
+      return item;
+    }));
+    summaryTotal.textContent = money(total);
+    copyNote.hidden = true;
+    manualCopy.hidden = true;
+  }
+
+  form.addEventListener("change", ({ target }) => {
+    if (target.name === "range") {
+      renderModels();
+      renderOptions();
+    } else if (target.name === "model") {
+      state().model = Number(target.value);
+      renderOptions();
+    } else if (target.name === "warranty") {
+      state().warranty = Number(target.value);
+    } else if (target.name === "monitor") {
+      monitorId = target.value;
+    } else if (target.name !== "windows") {
+      state()[target.name] = target.checked;
+    }
+    renderSummary();
   });
 
-  render();
-});
+  document.getElementById("copy-spec").addEventListener("click", async () => {
+    const { name, lines, total } = currentBuild();
+    const spec = `Hi BingAn PCs, I'd like a quote for ${name}.\n\n${lines.join("\n")}\n\nEstimated total: ${money(total)}`;
+    try {
+      await navigator.clipboard.writeText(spec);
+      copyNote.textContent = "Copied. Paste it into WhatsApp or email.";
+    } catch {
+      manualCopy.value = spec;
+      manualCopy.hidden = false;
+      manualCopy.focus();
+      manualCopy.select();
+      copyNote.textContent = "Select and copy the build spec below.";
+    }
+    copyNote.hidden = false;
+  });
+
+  const selection = new URLSearchParams(window.location.search);
+  const selectedRange = selection.get("range");
+  if (Object.hasOwn(catalog.builds, selectedRange)) {
+    form.elements.range.value = selectedRange;
+    const selectedModel = Number(selection.get("model"));
+    if (Number.isInteger(selectedModel) && catalog.builds[selectedRange][selectedModel]) {
+      state().model = selectedModel;
+    }
+  }
+
+  renderModels();
+  renderOptions();
+  renderSummary();
+  document.getElementById("configure").hidden = false;
+})();

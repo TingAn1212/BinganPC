@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Build a Budget Gaming PC | Configurator — BingAn PCs</title>
-  <meta name="description" content="Configure a budget gaming PC in Singapore. Fixed price, delivered with warranty." />
+  <title>Build Your Own Gaming PC | BingAn PCs</title>
+  <meta name="description" content="Configure a made-to-order gaming PC in Singapore, from budget Biscuit builds to Éclair and Macaroon. Compare PC cases and get a build estimate." />
   <link rel="canonical" href="https://binganpc.com/build.html" />
   <meta name="theme-color" content="#0b0b0d" />
   <meta name="geo.region" content="SG" />
   <meta name="geo.placename" content="Singapore" />
 
   <meta property="og:site_name" content="BingAn PCs" />
-  <meta property="og:title" content="Build a Budget Gaming PC | Configurator — BingAn PCs" />
-  <meta property="og:description" content="Configure a budget gaming PC in Singapore. Fixed price, delivered with warranty." />
+  <meta property="og:title" content="Build Your Own Gaming PC | BingAn PCs" />
+  <meta property="og:description" content="Configure a made-to-order gaming PC in Singapore, from budget Biscuit builds to Éclair and Macaroon. Compare PC cases and get a build estimate." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://binganpc.com/build.html" />
   <meta property="og:locale" content="en_SG" />
@@ -20,16 +20,16 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Build a Budget Gaming PC | Configurator — BingAn PCs" />
-  <meta name="twitter:description" content="Configure a budget gaming PC in Singapore. Fixed price, delivered with warranty." />
+  <meta name="twitter:title" content="Build Your Own Gaming PC | BingAn PCs" />
+  <meta name="twitter:description" content="Configure a made-to-order gaming PC in Singapore, from budget Biscuit builds to Éclair and Macaroon. Compare PC cases and get a build estimate." />
   <meta name="twitter:image" content="https://binganpc.com/assets/images/og/bingan-pcs-budget-gaming-pc-singapore.jpg" />
 
-  <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48x48.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="css/styles.css?v=winter-2026-7" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/favicon-48x48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="css/styles.css?v=branding-2" />
 
   <script type="application/ld+json">
   {
@@ -37,12 +37,14 @@
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://binganpc.com/" },
-      { "@type": "ListItem", "position": 2, "name": "Build a budget gaming PC", "item": "https://binganpc.com/build.html" }
+      { "@type": "ListItem", "position": 2, "name": "Build your own gaming PC", "item": "https://binganpc.com/build.html" }
     ]
   }
   </script>
+  <link rel="stylesheet" href="css/ranges.css?v=2" />
+  <link rel="stylesheet" href="css/build.css?v=5" />
 </head>
-<body>
+<body class="build-page">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -57,7 +59,7 @@
 
       <nav class="main-nav" id="mainNav" aria-label="Main navigation">
         <a href="index.html">Home</a>
-        <a href="products.html">Products</a>
+        <a href="products.html">Compare PCs</a>
         <a href="build.html" aria-current="page">Build yours</a>
         <a href="warranty.html">Warranty</a>
         <a href="about.html">About</a>
@@ -71,179 +73,105 @@
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <ol>
         <li><a href="index.html">Home</a></li>
-        <li aria-current="page">Build a budget gaming PC</li>
+        <li aria-current="page">Build your own gaming PC</li>
       </ol>
     </nav>
 
-    <section class="hero hero--compact">
-      <div class="container">
-        <span class="eyebrow">Configurator</span>
-        <h1>Build yours</h1>
-        <p class="lead">Start from a tier and change what you want — storage, lighting, case, monitor and warranty. The price updates as you go, and everything you pick comes with you when you send it to us.</p>
-      </div>
+    <section class="build-intro container" aria-labelledby="build-title">
+      <h1 id="build-title">Build your own PC</h1>
+      <p class="lead">Pick a model, choose your upgrades and copy your estimate to request a quote. Photos show example builds. Every build includes a <a href="warranty.html">free one-week warranty from handover</a>.</p>
+      <a href="products.html">Compare PCs before choosing</a> · <a href="products.html#pc-cases">Compare PC cases</a>
     </section>
 
-    <section class="section section--tight-top">
-      <div class="container">
-        <form class="config" id="config" novalidate>
+    <form class="container builder" id="config">
+      <fieldset class="range-picker">
+        <legend class="visually-hidden">Choose a PC range</legend>
+        <div class="range-grid">
+          <label class="range range--biscuit">
+            <input type="radio" name="range" value="biscuit" checked />
+            <span class="range__card">
+              <span class="range__visual">
+                <img src="assets/images/builds/budget-gaming-pc-rtx-3060-white-argb.jpg" alt="White Okinos Aqua Uno with panoramic glass and ARGB fans" width="1200" height="900" decoding="async" />
+              </span>
+              <span class="range__body">
+                <span class="range__identity"><img class="range-mark" src="assets/icons/biscuit.svg?v=2" alt="" width="40" height="40" /><strong>Biscuit</strong></span>
+                <span class="range__pitch">The essentials, done right.</span>
+                <span class="range__hardware">Ryzen 5 · GeForce RTX 30 Series</span>
+                <span class="range__bottom"><span class="range__price" data-from="biscuit"></span><span class="range__choose" aria-hidden="true"></span></span>
+              </span>
+            </span>
+          </label>
+          <label class="range range--eclair">
+            <input type="radio" name="range" value="eclair" />
+            <span class="range__card">
+              <span class="range__visual">
+                <img src="assets/images/builds/budget-gaming-pc-rtx-3070-darkflash-ds900m.jpg" alt="Black DarkFlash DS900M with ARGB fans" width="1200" height="900" decoding="async" />
+              </span>
+              <span class="range__body">
+                <span class="range__identity"><img class="range-mark" src="assets/icons/eclair-pastry.svg?v=2" alt="" width="40" height="40" /><strong>Éclair</strong></span>
+                <span class="range__pitch">Step up to AM5 and DDR5.</span>
+                <span class="range__hardware">Ryzen 5 7500F · 240mm liquid cooling</span>
+                <span class="range__bottom"><span class="range__price" data-from="eclair"></span><span class="range__choose" aria-hidden="true"></span></span>
+              </span>
+            </span>
+          </label>
+          <label class="range range--macaroon">
+            <input type="radio" name="range" value="macaroon" />
+            <span class="range__card">
+              <span class="range__visual">
+                <img src="assets/images/builds/budget-gaming-pc-rtx-3080-darkflash-ds900m.jpg" alt="White DarkFlash DS900M with ARGB fans" width="1200" height="900" decoding="async" />
+              </span>
+              <span class="range__body">
+                <span class="range__identity"><img class="range-mark" src="assets/icons/macaroon.svg?v=2" alt="" width="40" height="40" /><strong>Macaroon</strong></span>
+                <span class="range__pitch">X3D power. Two years of cover.</span>
+                <span class="range__hardware">Ryzen 7 7800X3D · GeForce RTX 50 Series</span>
+                <span class="range__bottom"><span class="range__price" data-from="macaroon"></span><span class="range__choose" aria-hidden="true"></span></span>
+              </span>
+            </span>
+          </label>
+        </div>
+      </fieldset>
+      <noscript><p>Enable JavaScript for live estimates, or <a href="contact.html">contact us for a quote</a>.</p></noscript>
 
-          <div class="config__steps">
+      <div class="build-workbench" id="configure" hidden>
+        <div class="build-options">
+          <h2 id="configure-title">Configure your build</h2>
+          <fieldset class="build-options__group">
+            <legend>Choose a model</legend>
+            <div class="model-list" id="models"></div>
+          </fieldset>
+          <div id="upgrades"></div>
+          <fieldset class="build-options__group">
+            <legend id="windows-setup">Setup</legend>
+            <label class="build-extra">
+              <input type="checkbox" name="windows" checked />
+              <span><strong>Free Windows 11 activation</strong></span>
+              <span>Included</span>
+            </label>
+            <p class="build-hint">Need a display, speakers or different parts? <a href="contact.html">Ask for a custom quote.</a></p>
+          </fieldset>
+        </div>
 
-            <!-- Step 1 — base -->
-            <fieldset class="config-step">
-              <legend>
-                <span class="config-step__num">1</span>
-                <span class="config-step__title">Choose your base</span>
-              </legend>
-              <div class="base-grid">
-                <label class="base-option">
-                  <input type="radio" name="tier" value="1" checked />
-                  <span class="base-card">
-                    <img src="assets/images/builds/budget-gaming-pc-rtx-3060-white-argb.jpg" alt="Tier 1 budget gaming PC in Singapore with a white ARGB case and GALAX RTX graphics card" width="1200" height="900" loading="lazy" decoding="async" />
-                    <span class="base-card__body">
-                      <span class="base-card__name">Tier 1 · Everyday</span>
-                      <span class="base-card__spec">RTX 3060 · Ryzen 5 3600</span>
-                      <span class="base-card__price">S$900</span>
-                    </span>
-                  </span>
-                </label>
-
-                <label class="base-option">
-                  <input type="radio" name="tier" value="2" />
-                  <span class="base-card">
-                    <span class="base-card__badge">Most picked</span>
-                    <img src="assets/images/builds/budget-gaming-pc-rtx-3070-darkflash-ds900m.jpg" alt="Tier 2 budget gaming PC in Singapore: black DarkFlash DS900M case" width="1200" height="900" loading="lazy" decoding="async" />
-                    <span class="base-card__body">
-                      <span class="base-card__name">Tier 2 · Performance</span>
-                      <span class="base-card__spec">RTX 3070 · Ryzen 5 5600</span>
-                      <span class="base-card__price">S$1,050</span>
-                    </span>
-                  </span>
-                </label>
-
-                <label class="base-option">
-                  <input type="radio" name="tier" value="3" />
-                  <span class="base-card">
-                    <img src="assets/images/builds/budget-gaming-pc-rtx-3080-darkflash-ds900m.jpg" alt="Tier 3 budget gaming PC in Singapore: white DarkFlash DS900M case" width="1200" height="900" loading="lazy" decoding="async" />
-                    <span class="base-card__body">
-                      <span class="base-card__name">Tier 3 · Enthusiast</span>
-                      <span class="base-card__spec">RTX 3080 · Ryzen 5 5600X</span>
-                      <span class="base-card__price">S$1,300</span>
-                    </span>
-                  </span>
-                </label>
-              </div>
-            </fieldset>
-
-            <!-- Step 2 — storage + lighting -->
-            <fieldset class="config-step">
-              <legend>
-                <span class="config-step__num">2</span>
-                <span class="config-step__title">Storage and lighting</span>
-              </legend>
-
-              <div class="opt-group">
-                <p class="opt-label">Storage</p>
-                <div class="pills">
-                  <label class="pill"><input type="radio" name="storage" value="1tb" checked /><span>1TB NVMe<em>included</em></span></label>
-                  <label class="pill"><input type="radio" name="storage" value="500gb" /><span>500GB NVMe<em>−S$40</em></span></label>
-                </div>
-              </div>
-
-              <div class="opt-group">
-                <p class="opt-label">Lighting</p>
-                <div class="pills">
-                  <label class="pill"><input type="radio" name="lighting" value="standard" checked /><span>Standard<em>as built</em></span></label>
-                  <label class="pill"><input type="radio" name="lighting" value="rgb" /><span>RGB sync<em>+S$30</em></span></label>
-                </div>
-              </div>
-            </fieldset>
-
-            <!-- Step 3 — case -->
-            <fieldset class="config-step">
-              <legend>
-                <span class="config-step__num">3</span>
-                <span class="config-step__title">Case</span>
-              </legend>
-              <div class="pills" id="case-pills">
-                <label class="pill"><input type="radio" name="case" value="stock" checked /><span id="case-stock">Aqua Uno<em>included</em></span></label>
-                <label class="pill"><input type="radio" name="case" value="alt" /><span id="case-alt">DarkFlash DS900M<em>+S$25</em></span></label>
-              </div>
-              <p class="opt-hint" id="case-hint">Tier 1 ships in the Aqua Uno — the DS900M is +S$25.</p>
-            </fieldset>
-
-            <!-- Step 4 — monitor -->
-            <fieldset class="config-step">
-              <legend>
-                <span class="config-step__num">4</span>
-                <span class="config-step__title">Monitor</span>
-              </legend>
-              <div class="pills">
-                <label class="pill"><input type="radio" name="monitor" value="none" checked /><span>No monitor<em>bring your own</em></span></label>
-                <label class="pill"><input type="radio" name="monitor" value="yes" /><span>27" 1440p 180Hz<em>+S$165</em></span></label>
-              </div>
-              <p class="opt-hint">A 27-inch 2K 180Hz panel, set up and colour-checked with the machine.</p>
-            </fieldset>
-
-            <!-- Step 5 — warranty -->
-            <fieldset class="config-step">
-              <legend>
-                <span class="config-step__num">5</span>
-                <span class="config-step__title">Warranty</span>
-              </legend>
-              <div class="pills">
-                <label class="pill"><input type="radio" name="warranty" value="none" checked /><span>No warranty<em>S$50 diagnostic if anything happens</em></span></label>
-                <label class="pill"><input type="radio" name="warranty" value="6m" /><span>6 months<em id="warranty-6m">+S$80</em></span></label>
-                <label class="pill"><input type="radio" name="warranty" value="12m" /><span>1 year<em id="warranty-12m">+S$150</em></span></label>
-              </div>
-              <p class="opt-hint">Covers the whole computer: free diagnostic, and one replacement per part within the term.</p>
-            </fieldset>
-
-            <!-- Step 6 — extras -->
-            <fieldset class="config-step" id="windows-activation" style="scroll-margin-top: 6rem">
-              <legend>
-                <span class="config-step__num">6</span>
-                <span class="config-step__title">Extras</span>
-              </legend>
-              <div class="pills">
-                <label class="pill"><input type="radio" name="windows" value="no" checked /><span>No Windows<em>bring your own</em></span></label>
-                <label class="pill"><input type="radio" name="windows" value="yes" /><span>Windows 11 activation<em><s class="price-was">S$155</s><span class="sale-text">Free (Holiday Sale)</span></em></span></label>
-              </div>
-              <p class="opt-hint">Need more RAM, a second drive or a different GPU? Message us and we'll quote it.</p>
-            </fieldset>
-
-          </div>
-
-          <!-- Summary -->
-          <aside class="summary" aria-live="polite">
-            <p class="summary__label">Your build</p>
-            <ul class="summary__list" id="summary-list"></ul>
-            <p class="summary__total"><span>Estimated total</span><strong id="summary-total">S$900</strong></p>
-            <p class="summary__note">A deposit secures the build; the balance is due on collection. Final price confirmed in writing before anything is ordered.</p>
-            <button type="button" class="btn btn-primary btn-block" id="copy-spec">Copy this spec</button>
-            <a href="contact.html" class="btn btn-outline btn-block">Send it to us</a>
-            <p class="summary__copied" id="copy-note" hidden>Copied — paste it into WhatsApp or email.</p>
-          </aside>
-
-        </form>
+        <aside class="summary build-summary" aria-labelledby="summary-title">
+          <h2 id="summary-title">Your build</h2>
+          <p class="build-summary__model" id="summary-model"></p>
+          <ul class="build-summary__details" id="summary-list"></ul>
+          <p class="summary__total" aria-live="polite"><span>Estimated total</span><strong id="summary-total"></strong></p>
+          <p class="summary__note">We’ll confirm availability and the final price before you place a deposit.</p>
+          <button type="button" class="btn btn-primary btn-block" id="copy-spec">Copy this spec</button>
+          <a href="contact.html" class="btn btn-outline btn-block">Contact us</a>
+          <p class="summary__copied" id="copy-note" role="status" hidden></p>
+          <textarea id="manual-copy" rows="6" aria-label="Build spec to copy" readonly hidden></textarea>
+        </aside>
       </div>
-    </section>
-
-    <section class="section section-cta">
-      <div class="container cta">
-        <span class="eyebrow">Not sure?</span>
-        <h2>Tell us the games instead</h2>
-        <p class="lead">Send us what you play and your budget. We'll spec it and quote it.</p>
-        <a href="contact.html" class="btn btn-primary btn-lg">Get a quote</a>
-      </div>
-    </section>
+    </form>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <p><span class="brand-footer">BingAn <span>PCs</span></span> · &copy; <span id="year"></span> All rights reserved.</p>
       <nav class="footer-nav" aria-label="Footer navigation">
-        <a href="products.html">Products</a>
+        <a href="products.html">Compare PCs</a>
         <a href="build.html">Build yours</a>
         <a href="warranty.html">Warranty</a>
         <a href="about.html">About</a>
@@ -254,6 +182,7 @@
   </footer>
 
   <script src="js/main.js?v=winter-2026-7"></script>
-  <script src="js/configurator.js"></script>
+  <script src="js/build-catalog.js?v=8"></script>
+  <script src="js/configurator.js?v=windows-activation"></script>
 </body>
 </html>
