@@ -8,7 +8,7 @@ const BUILD_CATALOG = {
         "cpu": "Ryzen 5 3600",
         "ram": "16GB DDR4",
         "storage": "1TB NVMe",
-        "price": 90254
+        "price": 94900
       },
       {
         "name": "Premium",
@@ -16,15 +16,15 @@ const BUILD_CATALOG = {
         "cpu": "Ryzen 5 5600",
         "ram": "16GB DDR4",
         "storage": "1TB NVMe",
-        "price": 105509
+        "price": 109900
       },
       {
         "name": "Max",
         "gpu": "RTX 3080",
-        "cpu": "Ryzen 5 5600X",
+        "cpu": "Ryzen 7 5800X",
         "ram": "16GB DDR4",
         "storage": "1TB NVMe",
-        "price": 130119
+        "price": 139900
       }
     ],
     "eclair": [
