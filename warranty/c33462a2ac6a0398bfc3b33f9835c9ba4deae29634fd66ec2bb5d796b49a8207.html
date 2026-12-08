@@ -5,38 +5,196 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <title>Warranty certificate pending | BingAn PCs</title>
-  <link rel="stylesheet" href="../css/styles.css">
-  <link rel="stylesheet" href="../css/certificate.css">
+  <meta name="theme-color" content="#0d1420">
+  <title>1204 Warranty Certificate | BingAn PCs</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f3f5f9;
+      --muted: #b2bfd0;
+      --gold: #efd28d;
+      --page: #0d1420;
+      --surface: #151f2e;
+      --rule: #364358;
+      font-family: "Trebuchet MS", system-ui, sans-serif;
+      line-height: 1.55;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--ink); }
+    main { width: min(100% - 2rem, 68rem); margin: clamp(1.25rem, 5vw, 4rem) auto 3rem; }
+    h1, h2, h3, p, dl { margin: 0; }
+    h1, h2, h3 { line-height: 1.1; }
+    h2 { font-size: clamp(1.4rem, 3vw, 1.85rem); letter-spacing: -.025em; }
+    h3 { font-size: 1.05rem; }
+    section p { margin-top: .65rem; color: var(--muted); max-width: 64ch; }
+    a { color: var(--gold); text-underline-offset: .22em; overflow-wrap: anywhere; }
+    a:focus-visible { outline: 2px solid var(--gold); outline-offset: .25rem; }
+    .certificate {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr)  minmax(0, .64fr);
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      border-radius: 1.4rem;
+      background: var(--surface);
+    }
+    .certificate-title, .certificate-details { padding: clamp(1.15rem, 4vw, 3rem); }
+    .brand { display: flex; align-items: center; gap: .75rem; font-weight: 700; color: var(--gold); }
+    .brand img { width: 2.65rem; height: 2.65rem; border-radius: 50%; }
+    h1 { margin-top: clamp(1.35rem, 4vw, 3rem); font-size: clamp(2.2rem, 5vw, 4.55rem); letter-spacing: -.055em; }
+    .certificate-details {
+      display: grid;
+      align-content: space-between;
+      gap: 1.4rem;
+      border-inline-start: 1px solid var(--rule);
+      background: #1d2b40;
+      background: radial-gradient(ellipse at top right, #314764, #1d2b40 75%);
+    }
+    dt { color: var(--muted); font-size: .92rem; }
+    dd { margin: .15rem 0 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .expiry { border-bottom: 1px solid var(--rule); padding-bottom: 1.15rem; }
+    .expiry dd {
+      color: var(--gold);
+      font-size: clamp(1.75rem, 3.5vw, 2.9rem);
+      line-height: 1.15;
+      letter-spacing: -.045em;
+    }
+    .certificate-meta { display: flex; flex-wrap: wrap; gap: .75rem 1.6rem; }
+    .coverage-layout, .build-layout, .test-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(1.35rem, 4vw, 3rem);
+    }
+    .coverage-layout, .build-layout { margin-top: clamp(1.6rem, 4vw, 3rem); }
+    .terms section + section { margin-top: 1.65rem; }
+    .support {
+      align-self: start;
+      padding: clamp(1.1rem, 3vw, 1.65rem);
+      border-radius: .8rem;
+      background: var(--surface);
+      border-inline-start: 3px solid var(--gold);
+    }
+    .support-links { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin-top: 1rem; }
+    .invoice {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: .7rem 1.5rem;
+      margin-top: clamp(1.6rem, 4vw, 3rem);
+      padding: clamp(1.1rem, 3vw, 1.65rem);
+      border: 1px dashed #72839d;
+      border-radius: .8rem;
+    }
+    .build-layout { border-top: 1px solid var(--rule); padding-top: clamp(1.5rem, 4vw, 2.25rem); }
+    table { border-collapse: collapse; width: 100%; margin-top: .6rem; font-size: .94rem; }
+    th, td { border-bottom: 1px solid var(--rule); text-align: left; padding: .46rem 0; vertical-align: top; }
+    th { padding-right: .7rem; color: var(--muted); font-weight: 500; }
+    td { overflow-wrap: anywhere; }
+    .test-grid { grid-template-columns: 1fr; gap: 1.4rem; margin-top: 1rem; }
+    .test-grid td { text-align: right; white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .test-grid p { margin-top: .3rem; font-size: .92rem; }
+    @media (max-width: 43rem) {
+      .certificate, .coverage-layout, .build-layout { grid-template-columns: 1fr; }
+      .certificate-details { border-inline-start: 0; border-top: 1px solid var(--rule); }
+      .certificate-title { padding-bottom: 1.5rem; }
+    }
+    @media print {
+      :root { color-scheme: light; --ink: #151515; --muted: #343434; --page: white; --surface: white; --rule: #a4a4a4; --gold: #63470c; }
+      main { width: 100%; margin: 0; }
+      .certificate-details { background: none; }
+      .certificate, .invoice, .support, tr { break-inside: avoid; }
+      h2, h3 { break-after: avoid; }
+    }
+  </style>
 </head>
 <body>
-  <main class="container narrow section">
-    <p><a href="../warranty.html">BingAn PCs warranty</a></p>
-    <h1>Certificate pending</h1>
-    <p>We issue your certificate once we confirm your handover and coverage details.</p>
-    <a class="btn btn-primary" href="../contact.html">Contact support</a>
-    <section class="section--tight-top" aria-labelledby="benchmarks">
-      <h2 id="benchmarks">Benchmark results</h2>
-      <p>AMD Ryzen 7 7800X3D · NVIDIA GeForce RTX 5080</p>
-      <h3 id="cinebench">Maxon Cinebench 2026.1.3</h3>
-      <table class="wt-specs wt-specs--bench" aria-labelledby="cinebench">
-        <tbody>
-          <tr><th scope="row">GPU</th><td>102,565 pts</td></tr>
-          <tr><th scope="row">CPU multi-thread</th><td>3,107 pts</td></tr>
-          <tr><th scope="row">CPU single-thread</th><td>444 pts</td></tr>
-          <tr><th scope="row">MP ratio</th><td>7.00×</td></tr>
-        </tbody>
-      </table>
-      <h3 id="furmark">FurMark 2.11.0.4 (OpenGL)</h3>
-      <p>60-second benchmark · 1920 × 1080 · AA off · 100% complete</p>
-      <table class="wt-specs wt-specs--bench" aria-labelledby="furmark">
-        <tbody>
-          <tr><th scope="row">Average FPS shown</th><td>346 FPS</td></tr>
-          <tr><th scope="row">GPU temperature shown</th><td>78°C</td></tr>
-          <tr><th scope="row">VRAM temperature shown</th><td>72°C</td></tr>
-        </tbody>
-      </table>
+  <main>
+    <header class="certificate">
+      <div class="certificate-title">
+        <p class="brand"><img src="../assets/images/logo.png" width="42" height="42" alt="">BingAn PCs</p>
+        <h1>Your 24-month on-site warranty</h1>
+      </div>
+      <dl class="certificate-details">
+        <div class="expiry"><dt>Covered through</dt><dd><time datetime="2028-12-08">8 Dec 2028</time></dd></div>
+        <div class="certificate-meta">
+          <div><dt>Build ID on your warranty card</dt><dd>1204</dd></div>
+          <div><dt>Handover</dt><dd><time datetime="2026-12-08">8 Dec 2026</time></dd></div>
+        </div>
+      </dl>
+    </header>
+    <div class="coverage-layout">
+      <div class="terms">
+        <section aria-labelledby="coverage">
+          <h2 id="coverage">What’s included</h2>
+          <p>Bingan PC’s covers your Macaroon Max from handover on 8 December 2026 through 8 December 2028, inclusive.</p>
+          <p>We provide on-site servicing, diagnosis and troubleshooting by appointment. We cover assembly faults and failures of parts we supplied under normal use. We handle covered repairs and arrange parts returns for warranty service when needed.</p>
+        </section>
+        <section aria-labelledby="exclusions">
+          <h2 id="exclusions">Accidental damage and modifications</h2>
+          <p>The warranty excludes damage caused by accidents, drops, tampering or modifications. For example, it excludes liquid damage from a spill. We assess unrelated faults separately.</p>
+          <p>Your statutory consumer rights are unaffected.</p>
+        </section>
+      </div>
+      <section class="support" aria-labelledby="support">
+        <h2 id="support">Request service</h2>
+        <p>Message us in your original order chat or email us with build ID <strong>1204</strong> and a description of the issue. We’ll arrange service and coordinate covered repairs or any parts return.</p>
+        <div class="support-links">
+          <a href="mailto:support@binganpc.com?subject=Warranty%20service%20%E2%80%94%201204">support@binganpc.com</a>
+          <a href="tel:+6585699518">+65 8569 9518</a>
+        </div>
+      </section>
+    </div>
+    <section class="invoice" aria-labelledby="invoice">
+      <div>
+        <h2 id="invoice">Sales invoice</h2>
+        <p>For a copy of your invoice, reply in your original order chat with build ID 1204.</p>
+      </div>
     </section>
+    <div class="build-layout">
+      <section aria-labelledby="specs">
+        <h2 id="specs">Your build</h2>
+        <table aria-labelledby="specs">
+          <tbody>
+            <tr><th scope="row">CPU</th><td>AMD Ryzen 7 7800X3D</td></tr>
+            <tr><th scope="row">GPU</th><td>MSI GeForce RTX 5080 16G SHADOW 3X OC</td></tr>
+            <tr><th scope="row">SSD</th><td>KIOXIA EXCERIA plus G3 2TB</td></tr>
+            <tr><th scope="row">RAM</th><td>XPG Lancer RGB 32GB DDR5-6000</td></tr>
+            <tr><th scope="row">Motherboard</th><td>ASRock B850M-X WiFi R2.0</td></tr>
+            <tr><th scope="row">Cooler</th><td>Xastra LC360FS Octant ARGB Black</td></tr>
+            <tr><th scope="row">Case</th><td>DarkFlash DS900M</td></tr>
+            <tr><th scope="row">Power supply</th><td>DeepCool PQ850G 850W Gold ATX 3.1</td></tr>
+            <tr><th scope="row">Speakers</th><td>Edifier R20BT</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section aria-labelledby="benchmarks">
+        <h2 id="benchmarks">Benchmark results</h2>
+        <div class="test-grid">
+          <div>
+            <h3 id="cinebench">Maxon Cinebench 2026.1.3</h3>
+            <table aria-labelledby="cinebench">
+              <tbody>
+                <tr><th scope="row">GPU</th><td>102,565 pts</td></tr>
+                <tr><th scope="row">CPU multi-thread</th><td>3,107 pts</td></tr>
+                <tr><th scope="row">CPU single-thread</th><td>444 pts</td></tr>
+                <tr><th scope="row">MP ratio</th><td>7.00×</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h3 id="furmark">FurMark 2.11.0.4 (OpenGL)</h3>
+            <p>60-second benchmark · 1920 × 1080 · AA off · 100% complete</p>
+            <table aria-labelledby="furmark">
+              <tbody>
+                <tr><th scope="row">Average FPS shown</th><td>346 FPS</td></tr>
+                <tr><th scope="row">GPU temperature shown</th><td>78°C</td></tr>
+                <tr><th scope="row">VRAM temperature shown</th><td>72°C</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 </body>
 </html>
