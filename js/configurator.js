@@ -20,6 +20,7 @@
   const delta = (cents) => `${cents < 0 ? "−" : "+"}${money(cents)}`;
   const range = () => form.elements.range.value;
   const state = () => memory[range()];
+  const threeYearWarranty = "Three-year warranty included: two years of home service, then workshop diagnosis and covered replacements in year three.";
   const labels = (build) => [build.cpu, build.ram, build.storage];
   const biscuitCase = (alternate = false) => {
     const model = state().model;
@@ -58,10 +59,13 @@
       const model = state().model;
       const choices = [
         { name: "storage", label: "Switch to 500GB NVMe", amount: biscuit.storage },
-        { name: "case", label: `Switch to ${biscuitCase(true)}`, hint: `${biscuitCase()} comes standard.`, amount: biscuit.caseDeltas[model] },
       ];
+      if (state().waterCooling) {
+        choices.push({ name: "waterCooling", label: "Water cooling", amount: biscuit.aio });
+      } else {
+        choices.push({ name: "case", label: `Switch to ${biscuitCase(true)}`, hint: `${biscuitCase()} comes standard.`, amount: biscuit.caseDeltas[model] });
+      }
       if (model === 0) choices.push({ name: "rgb", label: "RGB sync service", amount: biscuit.rgb });
-      if (model === 1) choices.push({ name: "cooler", label: "Upgrade to liquid cooling", amount: biscuit.aio });
       return choices;
     }
     const build = catalog.builds[range()][state().model];
@@ -73,7 +77,28 @@
 
   function renderOptions() {
     upgrades.replaceChildren();
-    const choices = options();
+    if (range() === "biscuit") {
+      const cooling = document.createElement("fieldset");
+      cooling.className = "build-options__group";
+      cooling.innerHTML = "<legend>CPU cooling</legend>";
+      for (const [value, text, price] of [
+        ["air", "Air cooling", "Included"],
+        ["water", "Water cooling (AIO)", delta(catalog.biscuit.aio)],
+      ]) {
+        const label = document.createElement("label");
+        label.className = "build-extra";
+        label.innerHTML = '<input type="radio" name="cooling"><span><strong></strong><small></small></span><span></span>';
+        const input = label.querySelector("input");
+        input.value = value;
+        input.checked = (value === "water") === Boolean(state().waterCooling);
+        label.querySelector("strong").textContent = text;
+        if (value === "water") label.querySelector("small").textContent = `Includes the ${catalog.biscuit.cases[1]} case for the radiator.`;
+        label.lastElementChild.textContent = price;
+        cooling.append(label);
+      }
+      upgrades.append(cooling);
+    }
+    const choices = options().filter((option) => option.name !== "waterCooling");
     if (choices.length) {
       const group = document.createElement("fieldset");
       group.className = "build-options__group";
@@ -115,9 +140,7 @@
     } else {
       const hint = document.createElement("p");
       hint.className = "build-hint";
-      hint.textContent = range() === "macaroon"
-        ? "Includes two years of full BingAn PCs warranty from handover."
-        : "Includes one week of free warranty from handover. Ask about longer coverage in your quote.";
+      hint.textContent = threeYearWarranty;
       coverage.append(hint);
     }
     upgrades.append(coverage);
@@ -151,13 +174,17 @@
       picked("ram") ? "32GB DDR5" : build.ram,
       picked("storage") ? (range() === "biscuit" ? "500GB NVMe" : "2TB NVMe") : build.storage,
     ];
-    specs.push(range() === "biscuit" ? biscuitCase(picked("case")) : catalog.standardCases[range()]);
+    if (range() === "biscuit") {
+      specs.push(selected.waterCooling ? catalog.biscuit.cases[1] : biscuitCase(picked("case")));
+      if (!selected.waterCooling) specs.push("Air cooling");
+    } else {
+      specs.push(catalog.standardCases[range()]);
+    }
     if (range() === "eclair") specs.push("240mm AIO liquid cooling");
     if (range() === "macaroon") specs.push("360mm LCD AIO liquid cooling");
     const includedWarranty = "Free one-week warranty included";
-    let warranty = includedWarranty;
+    let warranty = threeYearWarranty;
     let warrantyCost = 0;
-    if (range() === "macaroon") warranty = "2-year BingAn PCs warranty included";
     if (range() === "biscuit") {
       const term = selected.warranty || 0;
       warranty = [includedWarranty, "6-month warranty", "1-year warranty"][term];
@@ -195,6 +222,10 @@
     } else if (target.name === "model") {
       state().model = Number(target.value);
       renderOptions();
+    } else if (target.name === "cooling") {
+      state().waterCooling = target.value === "water";
+      renderOptions();
+      form.elements.cooling[state().waterCooling ? 1 : 0].focus({ preventScroll: true });
     } else if (target.name === "warranty") {
       state().warranty = Number(target.value);
     } else if (target.name === "monitor") {

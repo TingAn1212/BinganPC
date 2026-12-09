@@ -52,7 +52,7 @@ const BUILD_CATALOG = {
         "cpu": "Ryzen 7 7800X3D",
         "ram": "16GB DDR5",
         "storage": "1TB NVMe",
-        "price": 299900
+        "price": 269900
       },
       {
         "name": "Premium",
@@ -60,7 +60,7 @@ const BUILD_CATALOG = {
         "cpu": "Ryzen 7 7800X3D",
         "ram": "16GB DDR5",
         "storage": "1TB NVMe",
-        "price": 334900,
+        "price": 339900,
         "ramUpgrade": 30000
       },
       {
@@ -103,7 +103,7 @@ const BUILD_CATALOG = {
     ],
     "storage": -4000,
     "rgb": 3000,
-    "aio": 15000,
+    "aio": 5000,
     "warranty": [
       8000,
       15000
