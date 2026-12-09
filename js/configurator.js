@@ -167,10 +167,12 @@
       ...active.map((option) => `${option.label} (${delta(option.amount)})`),
       warrantyCost ? `${warranty} (${delta(warrantyCost)})` : warranty,
     ];
+    const bundleDiscount = picked("ram") && picked("storage") ? (build.bundleDiscount ?? 0) : 0;
+    if (bundleDiscount) lines.push(`32GB / 2TB bundle saving (${delta(-bundleDiscount)})`);
     const monitor = catalog.monitors.find((option) => option.id === monitorId);
     if (monitor) lines.push(`${monitor.label} (${delta(monitor.price)})`);
     if (form.elements.windows.checked) lines.push("Free Windows 11 activation");
-    const total = active.reduce((amount, option) => amount + option.amount, build.price + warrantyCost + (monitor?.price ?? 0));
+    const total = active.reduce((amount, option) => amount + option.amount, build.price + warrantyCost + (monitor?.price ?? 0) - bundleDiscount);
     return { name: `${names[range()]} ${build.name}`, lines, total };
   }
 
