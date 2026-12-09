@@ -112,6 +112,6 @@ const BUILD_CATALOG = {
   },
   "ddr5Upgrades": {
     "storage": 20000,
-    "ram": 25000
+    "ram": 30000
   }
 };
