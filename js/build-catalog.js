@@ -60,8 +60,8 @@ const BUILD_CATALOG = {
         "cpu": "Ryzen 7 7800X3D",
         "ram": "16GB DDR5",
         "storage": "1TB NVMe",
-        "price": 339900,
-        "bundleDiscount": 4900
+        "price": 334900,
+        "ramUpgrade": 30000
       },
       {
         "name": "Max",
@@ -69,8 +69,8 @@ const BUILD_CATALOG = {
         "cpu": "Ryzen 7 7800X3D",
         "ram": "16GB DDR5",
         "storage": "1TB NVMe",
-        "price": 469900,
-        "bundleDiscount": 15000
+        "price": 449900,
+        "ramUpgrade": 30000
       }
     ]
   },
