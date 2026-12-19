@@ -37,3 +37,6 @@ __pycache__/
 
 # Local build ID mappings
 buildID.json
+
+# CodeBuddy
+.codebuddy/
