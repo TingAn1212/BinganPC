@@ -31,87 +31,96 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
   <link rel="stylesheet" href="../css/styles.css?v=branding-2" />
 
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
+  <script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://binganpc.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Guides",
-          "item": "https://binganpc.com/guides/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "What a gaming PC under S$1,000 buys in Singapore",
-          "item": "https://binganpc.com/guides/gaming-pc-under-1000-singapore.html"
-        }
-      ]
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://binganpc.com/"
     },
     {
-      "@type": "Article",
-      "headline": "What a gaming PC under S$1,000 buys in Singapore",
-      "description": "See what S$949 buys with Biscuit Lite, how integrated graphics compares and how a monitor changes the budget.",
-      "dateModified": "2026-12-06",
-      "mainEntityOfPage": "https://binganpc.com/guides/gaming-pc-under-1000-singapore.html",
-      "author": {
-        "@type": "Organization",
-        "@id": "https://binganpc.com/#organization",
-        "name": "BingAn PCs"
-      }
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://binganpc.com/guides/"
     },
     {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Can I get a complete PC under S$1,000?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Biscuit Lite is S$949 including PC assembly, testing, delivery and setup in Singapore."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does Biscuit Lite include a monitor?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Monitors are optional. A 1440p (2K) 180Hz monitor adds S$160. A 1440p (2K) OLED 240Hz monitor adds S$500."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "When should I spend more?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Compare the FPS ranges for your own games. Higher resolution, heavier settings and higher FPS targets can justify a faster build."
-          }
-        }
-      ]
+     "@type": "ListItem",
+     "position": 3,
+     "name": "What a gaming PC under S$1,000 buys in Singapore",
+     "item": "https://binganpc.com/guides/gaming-pc-under-1000-singapore.html"
     }
-  ]
-}
-  </script>
+   ]
+  },
+  {
+   "@type": "Article",
+   "headline": "What a gaming PC under S$1,000 buys in Singapore",
+   "description": "See what S$949 buys with Biscuit Lite, how integrated graphics compares and how a monitor changes the budget.",
+   "dateModified": "2026-12-19",
+   "mainEntityOfPage": "https://binganpc.com/guides/gaming-pc-under-1000-singapore.html",
+   "author": {
+    "@type": "Organization",
+    "@id": "https://binganpc.com/#organization",
+    "name": "BingAn PCs"
+   },
+   "datePublished": "2026-12-06",
+   "image": "https://binganpc.com/assets/images/og/bingan-pcs-budget-gaming-pc-singapore.jpg",
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://binganpc.com/#organization",
+    "name": "BingAn PCs",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://binganpc.com/assets/images/logo-with-text.png"
+    }
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can I get a complete PC under S$1,000?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Biscuit Lite is S$949 including PC assembly, testing, delivery and setup in Singapore."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Biscuit Lite include a monitor?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Monitors are optional. A 1440p (2K) 180Hz monitor adds S$160. A 1440p (2K) OLED 240Hz monitor adds S$500."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "When should I spend more?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Compare the FPS ranges for your own games. Higher resolution, heavier settings and higher FPS targets can justify a faster build."
+     }
+    }
+   ]
+  }
+ ]
+}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="../index.html" class="brand"><img src="../assets/images/logo.png" alt="" width="28" height="28" /> BingAn <span>PCs</span></a>
+      <a href="../index.html" class="brand"><img src="../assets/images/logo-64.png" alt="" width="28" height="28" fetchpriority="high" decoding="async" /> BingAn <span>PCs</span></a>
       <nav class="nav-toggle" aria-label="Menu toggle">
         <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">
-          <img src="../assets/images/down arrow.png" alt="" width="16" height="16" class="nav-arrow" />
+          <img src="../assets/images/down arrow.png" alt="" width="16" height="16" class="nav-arrow" loading="lazy" decoding="async" />
         </button>
       </nav>
       <nav class="main-nav" id="mainNav" aria-label="Main navigation">
@@ -148,7 +157,7 @@
       <article class="article">
         <p>Decide whether the S$1,000 budget covers the PC alone or the whole setup. Reusing your monitor, keyboard and mouse puts more of the budget into the parts that affect your games.</p>
         <figure>
-          <img src="../assets/images/guides/unassembled-pc-components-pexels.jpg" alt="Loose RAM sticks, processors and NVMe SSDs laid out before a PC build" width="1280" height="960" decoding="async" />
+          <img src="../assets/images/guides/unassembled-pc-components-pexels.jpg" alt="Loose RAM sticks, processors and NVMe SSDs laid out before a PC build" width="1280" height="960" decoding="async" loading="lazy" decoding="async" />
           <figcaption><a href="https://www.pexels.com/photo/studio-shot-of-various-modern-ram-sticks-and-cpus-6373758/" target="_blank" rel="noopener noreferrer">Photo by Andrey Matveev via Pexels</a>, <a href="https://www.pexels.com/license/">Pexels License</a>.</figcaption>
         </figure>
 
@@ -161,7 +170,7 @@
         <h2>Integrated graphics or a dedicated card?</h2>
         <p>A processor such as the <a href="https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8600g.html">Ryzen 5 8600G</a> has Radeon graphics built in. That can keep a DIY parts list simpler for lighter games. Integrated graphics shares system memory. A dedicated card such as the RTX 3060 has its own video memory and cooling, which matters for games with more demanding textures and effects.</p>
         <figure>
-          <img src="../assets/images/guides/ryzen-8000g-processors-commons.png" alt="Retail boxes for AMD Ryzen 8000G processors with Radeon graphics, including a Ryzen 5 model" width="1280" height="720" decoding="async" />
+          <img src="../assets/images/guides/ryzen-8000g-processors-commons.png" alt="Retail boxes for AMD Ryzen 8000G processors with Radeon graphics, including a Ryzen 5 model" width="1280" height="720" decoding="async" loading="lazy" decoding="async" />
           <figcaption>Processors with Radeon integrated graphics. <a href="https://commons.wikimedia.org/wiki/File:Video_zu_den_AMD_Ryzen_8000-CPUs_(%D0%9C%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80)_11.png" target="_blank" rel="noopener noreferrer">Photo: Мой Компьютер / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>; resized for this guide.</figcaption>
         </figure>
         <p>For an all-new PC with a dedicated GPU, price the complete parts list and check whether assembly, testing and support are included. When buying used, check the exact card variant and the seller’s test results.</p>

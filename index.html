@@ -71,9 +71,28 @@
         "url": "https://binganpc.com/",
         "image": "https://binganpc.com/assets/images/og/bingan-pcs-budget-gaming-pc-singapore.jpg",
         "logo": "https://binganpc.com/assets/images/logo-with-text.png",
-        "description": "Custom gaming PCs, upgrades and repairs in Singapore.",
+        "description": "Custom gaming PCs, upgrades and repairs in Singapore, delivered and set up at your desk.",
         "currenciesAccepted": "SGD",
-        "areaServed": { "@type": "Country", "name": "Singapore" }
+        "priceRange": "S$949–S$3000",
+        "areaServed": { "@type": "Country", "name": "Singapore" },
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "SG",
+          "addressLocality": "Singapore"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 1.3521,
+          "longitude": 103.8198
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            "opens": "10:00",
+            "closes": "20:00"
+          }
+        ]
       },
       {
         "@type": "FAQPage",
@@ -149,11 +168,11 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand"><img src="assets/images/logo.png" alt="" width="28" height="28" /> BingAn <span>PCs</span></a>
+      <a href="index.html" class="brand"><img src="assets/images/logo-64.png" alt="" width="28" height="28" fetchpriority="high" decoding="async" /> BingAn <span>PCs</span></a>
 
       <nav class="nav-toggle" aria-label="Menu toggle">
         <button type="button" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">
-          <img src="assets/images/down arrow.png" alt="" width="16" height="16" class="nav-arrow" />
+          <img src="assets/images/down arrow.png" alt="" width="16" height="16" class="nav-arrow" loading="lazy" decoding="async" />
         </button>
       </nav>
 
@@ -191,9 +210,9 @@
           </a>
         </div>
         <div class="container hero-media">
-          <img class="hero-image" src="assets/images/hero.jpg" alt="Budget gaming PC in Singapore: a DarkFlash DS900M with tempered glass panels and ARGB fans" width="2100" height="900" fetchpriority="high" />
+          <img class="hero-image" src="assets/images/hero.webp" srcset="assets/images/hero-640.webp 640w, assets/images/hero-1280.webp 1280w, assets/images/hero.webp 2100w" sizes="(max-width: 768px) 100vw, 100vw" alt="Budget gaming PC in Singapore: a DarkFlash DS900M with tempered glass panels and ARGB fans" width="2100" height="900" fetchpriority="high"  decoding="async" />
           <div class="hero-mark" aria-hidden="true">
-            <img src="assets/images/logo.png" alt="" width="58" height="58" />
+            <img src="assets/images/logo-64.png" alt="" width="58" height="58" loading="lazy" decoding="async" />
             <span>BingAn <em>PCs</em></span>
           </div>
         </div>
@@ -218,7 +237,7 @@
         <p id="game-picker-fallback"><a href="products.html">Browse and compare all eight PCs</a>.</p>
         <div id="game-picker-controls" class="game-picker__panel" hidden>
           <label class="game-picker__game">
-            <img id="game-badge" alt="" width="48" height="48">
+            <img id="game-badge" alt="" width="48" height="48" loading="lazy" decoding="async">
             <span>Game</span>
             <select id="game-title"></select>
           </label>
@@ -255,7 +274,7 @@
               <article class="game-pick" id="game-pick">
                 <div role="status" aria-atomic="true">
                   <p class="game-pick__label" id="game-result-label"></p>
-                  <h3 class="game-pick__name"><img class="game-pick__mark" alt="" width="42" height="42"><span id="game-result-name"></span></h3>
+                  <h3 class="game-pick__name"><img class="game-pick__mark" alt="" width="42" height="42" loading="lazy" decoding="async"><span id="game-result-name"></span></h3>
                   <p class="game-pick__stat"><strong id="game-result-fps"></strong> <span class="game-pick__unit">FPS</span> <span id="game-result-evidence"></span></p>
                   <p class="game-pick__meta" id="game-result-detail"></p>
                   <p class="game-pick__meta" id="game-result-settings"></p>
@@ -264,7 +283,7 @@
               </article>
               <article class="game-pick game-pick--upgrade" id="game-upgrade" hidden>
                 <p class="game-pick__label">Next step up</p>
-                <h3 class="game-pick__name"><img class="game-pick__mark" alt="" width="42" height="42"><span id="game-upgrade-name"></span></h3>
+                <h3 class="game-pick__name"><img class="game-pick__mark" alt="" width="42" height="42" loading="lazy" decoding="async"><span id="game-upgrade-name"></span></h3>
                 <p class="game-pick__stat"><strong id="game-upgrade-fps"></strong> <span class="game-pick__unit">FPS</span> <span id="game-upgrade-evidence"></span></p>
                 <p class="game-pick__meta" id="game-upgrade-detail"></p>
                 <p class="game-pick__meta" id="game-upgrade-settings"></p>
@@ -338,19 +357,19 @@
 
         <div class="range-teasers">
           <a class="teaser range--biscuit" href="products.html#biscuit">
-            <h3 class="teaser__label"><img class="range-mark" src="assets/icons/biscuit.svg?v=2" alt="" width="40" height="40" />Biscuit</h3>
+            <h3 class="teaser__label"><img class="range-mark" src="assets/icons/biscuit.svg?v=2" alt="" width="40" height="40" loading="lazy" decoding="async" />Biscuit</h3>
             <span class="teaser__spec">RTX 30 Series · Ryzen 5 · DDR4</span>
             <span class="teaser__price">From S$949</span>
             <span class="teaser__cta">Compare Biscuit models</span>
           </a>
           <a class="teaser range--eclair" href="products.html#eclair">
-            <h3 class="teaser__label"><img class="range-mark" src="assets/icons/eclair-pastry.svg?v=2" alt="" width="40" height="40" />Éclair</h3>
+            <h3 class="teaser__label"><img class="range-mark" src="assets/icons/eclair-pastry.svg?v=2" alt="" width="40" height="40" loading="lazy" decoding="async" />Éclair</h3>
             <span class="teaser__spec">Ryzen 5 7500F · DDR5 · Three-year warranty</span>
             <span class="teaser__price">From S$1,999</span>
             <span class="teaser__cta">Compare Éclair models</span>
           </a>
           <a class="teaser range--macaroon" href="products.html#macaroon">
-            <h3 class="teaser__label"><img class="range-mark" src="assets/icons/macaroon.svg?v=3" alt="" width="40" height="40" />Macaroon</h3>
+            <h3 class="teaser__label"><img class="range-mark" src="assets/icons/macaroon.svg?v=3" alt="" width="40" height="40" loading="lazy" decoding="async" />Macaroon</h3>
             <span class="teaser__spec">RTX 50 Series · Ryzen 7 X3D · Three-year warranty</span>
             <span class="teaser__price">From S$2,699</span>
             <span class="teaser__cta">Compare Macaroon models</span>
@@ -369,19 +388,19 @@
 
         <div class="gallery">
           <figure>
-            <img src="assets/images/builds/budget-gaming-pc-singapore-white-rgb.jpg" alt="Budget gaming PC in Singapore: white case with rainbow RGB fans and a pink graphics card cover" width="900" height="1200" />
+            <img src="assets/images/builds/budget-gaming-pc-singapore-white-rgb.jpg" alt="Budget gaming PC in Singapore: white case with rainbow RGB fans and a pink graphics card cover" width="900" height="1200" loading="lazy" decoding="async" />
             <figcaption>Aurora<span>White 2070 Super · pink GPU cover</span></figcaption>
           </figure>
           <figure>
-            <img src="assets/images/builds/budget-gaming-pc-singapore-black-rgb.jpg" alt="Budget gaming PC in Singapore: black tempered-glass case with blue RGB lighting" width="900" height="1200" />
+            <img src="assets/images/builds/budget-gaming-pc-singapore-black-rgb.jpg" alt="Budget gaming PC in Singapore: black tempered-glass case with blue RGB lighting" width="900" height="1200" loading="lazy" decoding="async" />
             <figcaption>Midnight<span>Black RTX 3070 · Aqua Uno</span></figcaption>
           </figure>
           <figure>
-            <img src="assets/images/builds/budget-gaming-pc-singapore-internals.jpg" alt="Budget gaming PC in Singapore: inside, showing the cleaned CPU cooler and graphics card" width="900" height="1200" />
+            <img src="assets/images/builds/budget-gaming-pc-singapore-internals.jpg" alt="Budget gaming PC in Singapore: inside, showing the cleaned CPU cooler and graphics card" width="900" height="1200" loading="lazy" decoding="async" />
             <figcaption>Inside Midnight<span>Cleaned and serviced, cables routed behind the board</span></figcaption>
           </figure>
           <figure>
-            <img src="assets/images/builds/budget-gaming-pc-singapore-white-atx.jpg" alt="Budget gaming PC in Singapore: white case lit with rainbow RGB" width="900" height="1200" />
+            <img src="assets/images/builds/budget-gaming-pc-singapore-white-atx.jpg" alt="Budget gaming PC in Singapore: white case lit with rainbow RGB" width="900" height="1200" loading="lazy" decoding="async" />
             <figcaption>Aurora, whole case<span>Aqua Uno · white cooler</span></figcaption>
           </figure>
         </div>
