@@ -30,13 +30,11 @@ context.txt
 SEO Plan.txt
 SEO Changes.md
 
-# Local helper scripts
-hash.py
-qr.py
+# Local helper scripts and mappings (moved to protected-local/)
 __pycache__/
 
-# Local build ID mappings
-buildID.json
+# Protected local files (scripts, keys, build ID mappings)
+protected-local/
 
 # CodeBuddy
 .codebuddy/
