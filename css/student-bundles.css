@@ -1,0 +1,78 @@
+/* Student PC bundles page — tier cards with media, capability cards, reference notes */
+.card-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 800px) {
+  .card-grid--2 { grid-template-columns: 1fr; }
+}
+
+.student-card {
+  padding-top: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.student-card .card-media {
+  margin: 0 calc(-1 * var(--space-3)) var(--space-3);
+  overflow: hidden;
+}
+.student-card .card-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.student-card:hover .card-media img {
+  transform: scale(1.045);
+}
+.student-card > h3 {
+  margin-top: var(--space-1);
+}
+
+/* Price line inside the tier cards */
+.student-card__price {
+  color: var(--color-gold);
+  font-weight: 700;
+  font-size: 1.4rem;
+  line-height: 1.2;
+  margin: 0 0 var(--space-2);
+  font-variant-numeric: tabular-nums;
+}
+.student-card__spec {
+  color: var(--color-text);
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin: 0 0 var(--space-1);
+}
+.student-card p {
+  margin: 0;
+}
+
+/* Reference-only sidenote under a grid of images */
+.image-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: var(--space-3);
+  padding: 0.6rem 0.85rem;
+  border-left: 2px solid var(--color-line);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--color-text-dim);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  text-align: left;
+}
+.image-note::before {
+  content: "ⓘ";
+  flex: 0 0 auto;
+  font-style: normal;
+  color: var(--color-gold);
+  line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .student-card .card-media img,
+  .student-card:hover .card-media img { transition: none; transform: none; }
+}
