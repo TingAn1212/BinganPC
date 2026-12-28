@@ -50,27 +50,28 @@ const BUILD_CATALOG = {
         "name": "Lite",
         "gpu": "RTX 5070 12GB",
         "cpu": "Ryzen 7 7800X3D",
-        "ram": "16GB DDR5",
+        "ram": "32GB DDR5",
         "storage": "1TB NVMe",
-        "price": 269900
+        "price": 299900,
+        "ramDowngrade": -30000
       },
       {
         "name": "Premium",
         "gpu": "RTX 5070 Ti 16GB",
         "cpu": "Ryzen 7 7800X3D",
-        "ram": "16GB DDR5",
+        "ram": "32GB DDR5",
         "storage": "1TB NVMe",
-        "price": 339900,
-        "ramUpgrade": 30000
+        "price": 369900,
+        "ramDowngrade": -30000
       },
       {
         "name": "Max",
         "gpu": "RTX 5080 16GB",
         "cpu": "Ryzen 7 7800X3D",
-        "ram": "16GB DDR5",
+        "ram": "32GB DDR5",
         "storage": "1TB NVMe",
-        "price": 449900,
-        "ramUpgrade": 30000
+        "price": 479900,
+        "ramDowngrade": -30000
       }
     ]
   },

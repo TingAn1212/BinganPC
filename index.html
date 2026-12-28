@@ -29,7 +29,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48x48.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="css/styles.css?v=branding-home-1" />
+  <link rel="stylesheet" href="css/styles.css?v=ny-2027-1" />
   <link rel="stylesheet" href="css/ranges.css?v=2" />
   <link rel="stylesheet" href="css/game-picker.css?v=8" />
 
@@ -73,7 +73,7 @@
         "logo": "https://binganpc.com/assets/images/logo-with-text.png",
         "description": "Custom gaming PCs, upgrades and repairs in Singapore, delivered and set up at your desk.",
         "currenciesAccepted": "SGD",
-        "priceRange": "S$949–S$3000",
+        "priceRange": "S$949–S$4799",
         "areaServed": { "@type": "Country", "name": "Singapore" },
         "address": {
           "@type": "PostalAddress",
@@ -136,32 +136,6 @@
   }
   </script>
 
-  <style>
-    .holiday-windows-badge { display: none; }
-    .christmas .holiday-windows-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: .65rem;
-      margin-top: .9rem;
-      padding: .42rem .85rem .42rem .72rem;
-      border: 1px solid #f98080;
-      border-radius: 2rem;
-      background: linear-gradient(135deg, #b5212b, #8f1924);
-      color: #fff;
-      text-align: left;
-      text-decoration: none;
-      line-height: 1.2;
-      box-shadow: 0 3px 14px #55131c66;
-    }
-    .christmas .holiday-windows-badge:hover { background: #9b1d28; }
-    .holiday-windows-badge:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-    .holiday-windows-badge strong { display: block; font-size: .85rem; }
-    .holiday-windows-icon {
-      width: .95rem; height: .95rem; flex: none;
-      background: linear-gradient(90deg, transparent 44%, #a41f29 44% 56%, transparent 56%),
-        linear-gradient(transparent 44%, #a41f29 44% 56%, transparent 56%), #fff;
-    }
-  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -197,6 +171,20 @@
             <strong>Merry Christmas</strong>
             <span>from BingAn PCs</span>
           </p>
+          <div class="newyear-banner" hidden>
+            <span class="newyear-banner__kicker" id="ny-kicker">Countdown to <span id="ny-year">2027</span></span>
+            <div class="newyear-countdown" id="ny-countdown" aria-live="off">
+              <div class="newyear-unit"><strong id="ny-days">00</strong><span>Days</span></div>
+              <div class="newyear-unit"><strong id="ny-hours">00</strong><span>Hrs</span></div>
+              <div class="newyear-unit"><strong id="ny-mins">00</strong><span>Min</span></div>
+              <div class="newyear-unit"><strong id="ny-secs">00</strong><span>Sec</span></div>
+            </div>
+            <p class="newyear-celebrate" id="ny-celebrate" hidden>
+              <strong>Happy New Year 2027!</strong>
+              <span>1.1 New Year Drop · Ends 15 Jan</span>
+            </p>
+            <button type="button" class="newyear-motion" id="ny-motion">Pause fireworks</button>
+          </div>
           <span class="eyebrow">Custom PC workshop · Singapore</span>
           <h1>Gaming PCs,<br /> built by hand</h1>
           <p class="lead">Choose from eight models across Biscuit, Éclair and Macaroon. We assemble and test every PC in Singapore, then deliver and set it up at your desk.</p>
@@ -206,7 +194,7 @@
           </div>
           <a class="holiday-windows-badge" href="build.html#windows-setup">
             <span class="holiday-windows-icon" aria-hidden="true"></span>
-            <span><strong>Free Windows 11 activation</strong></span>
+            <span><strong>Free Windows 11 activation</strong><small class="holiday-windows-sub">New Year promo · included on every build</small></span>
             <span aria-hidden="true">→</span>
           </a>
         </div>
@@ -222,10 +210,10 @@
 
     <section class="trust-strip">
       <div class="container trust-grid">
-        <div class="trust-item"><strong>FurMark + Cinebench</strong><span>Loaded hard before it ships</span></div>
+        <div class="trust-item"><strong><a href="https://www.carousell.sg/u/binganpc/?tab=reviews" target="_blank" rel="noopener noreferrer">5.0&#9733; on Carousell</a></strong><span>9 verified buyer reviews</span></div>
+        <div class="trust-item"><strong>FurMark + Cinebench</strong><span>Stress-tested before handover</span></div>
         <div class="trust-item"><strong>Delivered and set up</strong><span>At your desk, running, before we leave</span></div>
-        <div class="trust-item"><strong>Warranty card included</strong><span>With its own test certificate</span></div>
-        <div class="trust-item"><strong>1TB NVMe standard</strong><span>Included in every base build</span></div>
+        <div class="trust-item"><strong>Up to 3-yr warranty</strong><span>2-yr home service on Éclair &amp; Macaroon</span></div>
       </div>
     </section>
 
@@ -371,40 +359,131 @@
           </a>
           <a class="teaser range--macaroon" href="products.html#macaroon">
             <h3 class="teaser__label"><img class="range-mark" src="assets/icons/macaroon.svg?v=3" alt="" width="40" height="40" loading="lazy" decoding="async" />Macaroon</h3>
-            <span class="teaser__spec">RTX 50 Series · Ryzen 7 X3D · Three-year warranty</span>
-            <span class="teaser__price">From S$2,699</span>
+            <span class="teaser__spec">RTX 50 Series · Ryzen 7 X3D · 32GB DDR5 · Three-year warranty</span>
+            <span class="teaser__price">From S$2,999</span>
             <span class="teaser__cta">Compare Macaroon models</span>
           </a>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="recent-builds">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Customer builds</span>
           <h2>Machines that left the bench</h2>
-          <p class="lead">Photographed before handover.</p>
+          <p class="lead">Real customer PCs photographed on our bench before desk delivery.</p>
         </div>
+
+        <div class="build-showcase">
+          <article class="build-card">
+            <div class="build-card__media">
+              <img src="assets/images/builds/build-1203-rtx-5070-ti-macaroon.jpg" alt="Real BingAn PCs build #1203 Macaroon Premium: black DarkFlash DS900M with white motherboard, white 360mm LCD AIO, Zotac RTX 5070 Ti and purple ARGB fans" width="1200" height="900" loading="lazy" decoding="async" />
+              <span class="build-card__id">#1203</span>
+            </div>
+            <div class="build-card__body">
+              <h3>Macaroon Premium</h3>
+              <p class="build-card__spec">Ryzen 7 7800X3D · Zotac RTX 5070 Ti 16GB · 32GB DDR5 · 2TB NVMe · White 360mm LCD AIO</p>
+              <span class="build-card__meta">71°C peak GPU · 3-yr warranty</span>
+              <a class="build-card__link" href="build.html?range=macaroon&amp;model=1">Configure similar &rarr;</a>
+            </div>
+          </article>
+
+          <article class="build-card">
+            <div class="build-card__media">
+              <img src="assets/images/builds/build-1204-rtx-5080-macaroon.jpg" alt="Real BingAn PCs build #1204 Macaroon Max: black DarkFlash DS900M with MSI RTX 5080, black 360mm LCD AIO and cyan ARGB fans" width="1200" height="900" loading="lazy" decoding="async" />
+              <span class="build-card__id">#1204</span>
+            </div>
+            <div class="build-card__body">
+              <h3>Macaroon Max</h3>
+              <p class="build-card__spec">Ryzen 7 7800X3D · MSI RTX 5080 16GB · 32GB DDR5-6000 · 2TB NVMe · Black 360mm LCD AIO</p>
+              <span class="build-card__meta">Cinebench GPU 102,565 pts · 2-yr home service</span>
+              <a class="build-card__link" href="build.html?range=macaroon&amp;model=2">Configure similar &rarr;</a>
+            </div>
+          </article>
+
+          <article class="build-card">
+            <div class="build-card__media">
+              <img src="assets/images/builds/build-1205-rtx-5080-two-tone.jpg" alt="Real BingAn PCs build #1205 Macaroon Max Two-Tone: black DarkFlash DS900M with white motherboard, white 360mm LCD AIO, MSI RTX 5080 and blue ARGB fans" width="1072" height="804" loading="lazy" decoding="async" />
+              <span class="build-card__id">#1205</span>
+            </div>
+            <div class="build-card__body">
+              <h3>Macaroon Max (Two-Tone)</h3>
+              <p class="build-card__spec">Ryzen 7 7800X3D · MSI RTX 5080 16GB · 32GB DDR5 · 2TB Gen5 NVMe · White 360mm LCD AIO</p>
+              <span class="build-card__meta">Custom black &amp; white theme · 2-yr home service</span>
+              <a class="build-card__link" href="build.html?range=macaroon&amp;model=2">Configure similar &rarr;</a>
+            </div>
+          </article>
+        </div>
+
+        <p class="gallery-subhead">Biscuit &amp; eco-value builds</p>
 
         <div class="gallery">
           <figure>
+            <img src="assets/images/builds/build-1206-rtx-2070-super-biscuit.jpg" alt="Real BingAn PCs Biscuit build #1206: black Okinos Aqua Uno with Hyper 212 ARGB cooler and Zotac RTX 2070 Super" width="900" height="1200" loading="lazy" decoding="async" />
+            <figcaption>Build #1206 · Biscuit<span>Ryzen 5 3600 · RTX 2070 Super · Okinos Aqua Uno</span></figcaption>
+          </figure>
+          <figure>
+            <img src="assets/images/builds/build-1206-internals-biscuit.jpg" alt="Inside BingAn PCs Biscuit build #1206: Hyper 212 ARGB cooler, Zotac RTX 2070 Super and clean cabling" width="900" height="1200" loading="lazy" decoding="async" />
+            <figcaption>Inside #1206<span>Hyper 212 ARGB · 1TB NVMe · tidy cabling</span></figcaption>
+          </figure>
+          <figure>
             <img src="assets/images/builds/budget-gaming-pc-singapore-white-rgb.jpg" alt="Budget gaming PC in Singapore: white case with rainbow RGB fans and a pink graphics card cover" width="900" height="1200" loading="lazy" decoding="async" />
-            <figcaption>Aurora<span>White 2070 Super · pink GPU cover</span></figcaption>
+            <figcaption>Aurora<span>White RTX 2070 Super · pink GPU cover</span></figcaption>
           </figure>
           <figure>
             <img src="assets/images/builds/budget-gaming-pc-singapore-black-rgb.jpg" alt="Budget gaming PC in Singapore: black tempered-glass case with blue RGB lighting" width="900" height="1200" loading="lazy" decoding="async" />
             <figcaption>Midnight<span>Black RTX 3070 · Aqua Uno</span></figcaption>
           </figure>
-          <figure>
-            <img src="assets/images/builds/budget-gaming-pc-singapore-internals.jpg" alt="Budget gaming PC in Singapore: inside, showing the cleaned CPU cooler and graphics card" width="900" height="1200" loading="lazy" decoding="async" />
-            <figcaption>Inside Midnight<span>Cleaned and serviced, cables routed behind the board</span></figcaption>
-          </figure>
-          <figure>
-            <img src="assets/images/builds/budget-gaming-pc-singapore-white-atx.jpg" alt="Budget gaming PC in Singapore: white case lit with rainbow RGB" width="900" height="1200" loading="lazy" decoding="async" />
-            <figcaption>Aurora, whole case<span>Aqua Uno · white cooler</span></figcaption>
-          </figure>
         </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="buyer-reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Verified buyer reviews</span>
+          <h2 id="reviews-title">5.0&#9733; across 9 Carousell reviews</h2>
+          <p class="lead">Real feedback from Singapore buyers — from starter rigs to S$5,000+ RTX 5080 builds.</p>
+          <div class="review-head-badge">
+            <a class="rating-badge" href="https://www.carousell.sg/u/binganpc/?tab=reviews" target="_blank" rel="noopener noreferrer">
+              <span class="rating-badge__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <strong>5.0&#9733; on Carousell</strong>
+              <span class="rating-badge__meta">· 9 verified reviews &#8599;</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="review-grid">
+          <article class="review-card">
+            <div class="review-card__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote class="review-card__quote">&ldquo;The team that delivered the PC was very knowledgeable and efficient in explaining every question I had. Very clean and solid build and went slightly above &amp; beyond for my build since I want to future proof my PC. Didn&rsquo;t regret going to them for my PC rig.&rdquo;</blockquote>
+            <footer class="review-card__footer">
+              <strong>@beltedfiend</strong>
+              <span>Macaroon Max · RTX 5080</span>
+            </footer>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote class="review-card__quote">&ldquo;PC looks amazing and performs very well with high fps on graphic-intensive games at the highest graphic setting. Seller was also highly responsive to inquiries and concerns&hellip; delivered within a week of order. Highly recommend.&rdquo;</blockquote>
+            <footer class="review-card__footer">
+              <strong>@klos11</strong>
+              <span>Macaroon Max · RTX 5080</span>
+            </footer>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote class="review-card__quote">&ldquo;Very fast response and explained the different tiers clearly. Did not push for sale. Help set up everything, ensure all my apps loaded properly before leaving!&rdquo;</blockquote>
+            <footer class="review-card__footer">
+              <strong>@atpl8888</strong>
+              <span>Biscuit · Custom Setup</span>
+            </footer>
+          </article>
+        </div>
+
+        <p class="review-cta"><a href="https://www.carousell.sg/u/binganpc/?tab=reviews" target="_blank" rel="noopener noreferrer">Read all 9 verified reviews on Carousell &rarr;</a></p>
       </div>
     </section>
 
@@ -532,8 +611,9 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=winter-2026-7"></script>
-  <script src="js/build-catalog.js?v=12"></script>
+  <script src="js/main.js?v=ny-2027-1"></script>
+  <script src="js/analytics.js?v=3" defer></script>
+  <script src="js/build-catalog.js?v=15"></script>
   <script src="js/gaming-fps.js?v=1"></script>
   <script src="js/game-picker.js?v=12"></script>
 </body>

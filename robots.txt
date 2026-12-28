@@ -4,5 +4,6 @@
 
 User-agent: *
 Allow: /
+Disallow: /archive/
 
 Sitemap: https://binganpc.com/sitemap.xml
