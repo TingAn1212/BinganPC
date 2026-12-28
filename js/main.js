@@ -2,11 +2,17 @@
    Entry point for site behavior. Keep individual features in separate files
    (see js/modules/) and import or include them here as the site grows. */
 
-// The 2026 Christmas theme ends at midnight on New Year's Day in Singapore.
-const now = Date.now();
-const christmasStart = Date.parse("2026-11-29T00:00:00+08:00");
-const christmasEnd = Date.parse("2027-01-01T00:00:00+08:00");
-if (now >= christmasStart && now < christmasEnd) {
+// Seasonal Christmas theme runs automatically every year from 1 Dec to 26 Dec (inclusive) SGT.
+// Preview anytime with ?season=christmas, or suppress during December with ?season=off.
+const pagePath = window.location.pathname.toLowerCase();
+const isStudentPage = pagePath.endsWith("/student-pc-bundles.html");
+const seasonParam = new URLSearchParams(window.location.search).get("season");
+const sgtNow = new Date(Date.now() + 8 * 60 * 60 * 1000);
+const sgtMonth = sgtNow.getUTCMonth() + 1;
+const sgtDay = sgtNow.getUTCDate();
+const inChristmasWindow = sgtMonth === 12 && sgtDay >= 1 && sgtDay <= 26;
+const showChristmas = seasonParam === "christmas" || (seasonParam !== "off" && inChristmasWindow && !isStudentPage);
+if (showChristmas) {
   document.documentElement.classList.add("christmas");
   document.querySelector(".christmas-greeting")?.removeAttribute("hidden");
   const winterScript = document.createElement("script");
@@ -88,7 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const assetPrefix = path.includes("/guides/") ? "../" : "";
     let defaultMsg = "Hi BingAn PCs, I'd like a custom PC quote.\n\nGames / workload:\nBudget:\nMonitor (1080p / 1440p / 4K):";
     if (path.endsWith("/student-pc-bundles.html")) {
-      defaultMsg = "Hi BingAn PCs, I'd like to ask about a School Ready PC bundle.\n\nCourse / workload:\nBudget:\nPreferred tier (Passion / Performance / Professional):";
+      defaultMsg = "Hi BingAn PCs, I'd like to ask about the 2027 New Year / Term Start School Ready PC bundle.\n\nCourse / workload:\nBudget:\nPreferred tier (Passion / Performance / Professional):";
     }
     const defaultUrl = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(defaultMsg)}`;
 

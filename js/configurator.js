@@ -71,9 +71,12 @@
       return choices;
     }
     const build = catalog.builds[range()][state().model];
+    const ramOption = typeof build.ramDowngrade === "number"
+      ? { name: "ram", label: "Downgrade to 16GB DDR5", hint: "32GB DDR5 comes standard on Macaroon.", amount: build.ramDowngrade, targetRam: "16GB DDR5" }
+      : { name: "ram", label: "Upgrade to 32GB DDR5", amount: build.ramUpgrade ?? catalog.ddr5Upgrades.ram, targetRam: "32GB DDR5" };
     return [
       { name: "storage", label: "Upgrade to 2TB NVMe", amount: catalog.ddr5Upgrades.storage },
-      { name: "ram", label: "Upgrade to 32GB DDR5", amount: build.ramUpgrade ?? catalog.ddr5Upgrades.ram },
+      ramOption,
     ];
   }
 
@@ -170,10 +173,11 @@
     const build = catalog.builds[range()][selected.model];
     const active = options().filter((option) => selected[option.name]);
     const picked = (name) => active.some((option) => option.name === name);
+    const ramChoice = active.find((option) => option.name === "ram");
     const specs = [
       build.gpu,
       build.cpu,
-      picked("ram") ? "32GB DDR5" : build.ram,
+      ramChoice ? ramChoice.targetRam : build.ram,
       picked("storage") ? (range() === "biscuit" ? "500GB NVMe" : "2TB NVMe") : build.storage,
     ];
     if (range() === "biscuit") {
