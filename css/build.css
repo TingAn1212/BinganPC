@@ -85,3 +85,25 @@
   .range__hardware { margin-bottom: .62rem; }
   .range__bottom { padding-top: .48rem; }
 }
+
+.build-intro__proof {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  margin-top: var(--space-2);
+}
+.build-intro__links {
+  font-size: 0.9rem;
+  color: var(--color-text-dim);
+}
+
+.build-proof {
+  margin-top: clamp(2.8rem, 6vw, 4.5rem);
+  padding-top: clamp(2.2rem, 5vw, 3.5rem);
+  border-top: 1px solid var(--color-line-soft);
+}
+.build-proof__reviews {
+  margin-top: var(--space-5);
+}
+
