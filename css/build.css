@@ -67,8 +67,11 @@
 .build-summary__details { font-size: .87rem; list-style: none; padding: 0; margin: 0; }
 .build-summary__details li { padding-block: .48rem; border-bottom: 1px solid #c6bca9; }
 .build-summary .btn-primary { color: var(--color-gold-ink); }
+.build-summary__wa { text-decoration: none; gap: 0.45rem; }
 .build-summary .btn-outline { color: #503719; border-color: #8b7658; }
 .build-summary .btn-outline:hover { background: #dfd3bc; }
+.build-summary__alt { margin: 0.7rem 0 0; text-align: center; font-size: 0.82rem; color: #594f43; }
+.build-summary__alt a { color: #503719; font-weight: 600; text-underline-offset: 2px; }
 .build-summary textarea { width: 100%; margin-top: .55rem; }
 @media (max-width: 760px) {
   .build-workbench:not([hidden]) { grid-template-columns: 1fr; }

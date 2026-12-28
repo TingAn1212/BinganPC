@@ -29,7 +29,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/favicon-48x48.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="css/styles.css?v=branding-2" />
+  <link rel="stylesheet" href="css/styles.css?v=wa-about-1" />
 
   <script type="application/ld+json">
   {
@@ -42,7 +42,7 @@
   }
   </script>
   <link rel="stylesheet" href="css/ranges.css?v=2" />
-  <link rel="stylesheet" href="css/build.css?v=5" />
+  <link rel="stylesheet" href="css/build.css?v=6" />
 </head>
 <body class="build-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -80,7 +80,7 @@
 
     <section class="build-intro container" aria-labelledby="build-title">
       <h1 id="build-title">Build your own PC</h1>
-      <p class="lead">Pick a model, choose your upgrades and copy your estimate to request a quote. Photos show example builds. Biscuit includes a <a href="warranty.html">one-week warranty</a>. Éclair and Macaroon include three years, with home service for the first two.</p>
+      <p class="lead">Pick a model, choose your upgrades and send your build straight to WhatsApp for a fixed quote. Photos show example builds. Biscuit includes a <a href="warranty.html">one-week warranty</a>. Éclair and Macaroon include three years, with home service for the first two.</p>
       <a href="products.html">Compare PCs before choosing</a> · <a href="products.html#pc-cases">Compare PC cases</a>
     </section>
 
@@ -92,7 +92,7 @@
             <input type="radio" name="range" value="biscuit" checked />
             <span class="range__card">
               <span class="range__visual">
-                <img src="assets/images/builds/budget-gaming-pc-rtx-3060-white-argb.jpg" alt="White Okinos Aqua Uno with panoramic glass and ARGB fans" width="1200" height="900" decoding="async" loading="lazy" decoding="async" />
+                <img src="assets/images/builds/budget-gaming-pc-rtx-3060-white-argb.jpg" alt="White Okinos Aqua Uno with panoramic glass and ARGB fans" width="1200" height="900" loading="lazy" decoding="async" />
               </span>
               <span class="range__body">
                 <span class="range__identity"><img class="range-mark" src="assets/icons/biscuit.svg?v=2" alt="" width="40" height="40" loading="lazy" decoding="async" /><strong>Biscuit</strong></span>
@@ -106,7 +106,7 @@
             <input type="radio" name="range" value="eclair" />
             <span class="range__card">
               <span class="range__visual">
-                <img src="assets/images/builds/budget-gaming-pc-rtx-3070-darkflash-ds900m.jpg" alt="Black DarkFlash DS900M with ARGB fans" width="1200" height="900" decoding="async" loading="lazy" decoding="async" />
+                <img src="assets/images/builds/budget-gaming-pc-rtx-3070-darkflash-ds900m.jpg" alt="Black DarkFlash DS900M with ARGB fans" width="1200" height="900" loading="lazy" decoding="async" />
               </span>
               <span class="range__body">
                 <span class="range__identity"><img class="range-mark" src="assets/icons/eclair-pastry.svg?v=2" alt="" width="40" height="40" loading="lazy" decoding="async" /><strong>Éclair</strong></span>
@@ -120,7 +120,7 @@
             <input type="radio" name="range" value="macaroon" />
             <span class="range__card">
               <span class="range__visual">
-                <img src="assets/images/builds/budget-gaming-pc-rtx-3080-darkflash-ds900m.jpg" alt="White DarkFlash DS900M with ARGB fans" width="1200" height="900" decoding="async" loading="lazy" decoding="async" />
+                <img src="assets/images/builds/budget-gaming-pc-rtx-3080-darkflash-ds900m.jpg" alt="White DarkFlash DS900M with ARGB fans" width="1200" height="900" loading="lazy" decoding="async" />
               </span>
               <span class="range__body">
                 <span class="range__identity"><img class="range-mark" src="assets/icons/macaroon.svg?v=3" alt="" width="40" height="40" loading="lazy" decoding="async" /><strong>Macaroon</strong></span>
@@ -159,8 +159,9 @@
           <ul class="build-summary__details" id="summary-list"></ul>
           <p class="summary__total" aria-live="polite"><span>Estimated total</span><strong id="summary-total"></strong></p>
           <p class="summary__note">We’ll confirm availability and the final price before you place a deposit.</p>
-          <button type="button" class="btn btn-primary btn-block" id="copy-spec">Copy this spec</button>
-          <a href="contact.html" class="btn btn-outline btn-block">Contact us</a>
+          <a href="https://wa.me/6587772248" class="btn btn-primary btn-block build-summary__wa" id="whatsapp-quote" target="_blank" rel="noopener noreferrer">Send this build on WhatsApp</a>
+          <button type="button" class="btn btn-outline btn-block" id="copy-spec">Copy spec to clipboard</button>
+          <p class="build-summary__alt">Prefer Carousell or email? <a href="contact.html">View all contact options</a></p>
           <p class="summary__copied" id="copy-note" role="status" hidden></p>
           <textarea id="manual-copy" rows="6" aria-label="Build spec to copy" readonly hidden></textarea>
         </aside>
@@ -183,8 +184,8 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=winter-2026-7"></script>
+  <script src="js/main.js?v=wa-about-1"></script>
   <script src="js/build-catalog.js?v=14"></script>
-  <script src="js/configurator.js?v=13"></script>
+  <script src="js/configurator.js?v=14"></script>
 </body>
 </html>

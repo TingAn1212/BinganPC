@@ -992,3 +992,113 @@ body { overflow-x: hidden; }
 @media (max-width: 420px) {
   .christmas-trees { transform: scale(0.76); transform-origin: bottom left; }
 }
+
+/* ---------- Dual-pillar cards, About trust strip & CTA actions ---------- */
+.card-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 800px) { .card-grid--2 { grid-template-columns: 1fr; } }
+
+.pillar-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border: 1px solid var(--color-line-soft);
+  padding: clamp(1.3rem, 2.6vw, 2rem);
+}
+.pillar-card--flagship {
+  border-color: rgba(212, 175, 55, 0.55);
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.07), transparent 45%), var(--color-surface-raised);
+}
+.pillar-card .eyebrow { margin-bottom: 0; }
+.pillar-card h3 { margin: 0; font-size: clamp(1.2rem, 2.1vw, 1.45rem); }
+.pillar-card .checklist { margin: 0.25rem 0 0.5rem; }
+.pillar-card__link {
+  margin-top: auto;
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--color-gold-light);
+  text-decoration: none;
+}
+.pillar-card__link:hover { text-decoration: underline; }
+
+.about-trust-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  padding: var(--space-3);
+  background: var(--color-bg);
+  border: 1px solid var(--color-line-soft);
+  border-radius: var(--radius);
+  text-align: center;
+}
+@media (max-width: 800px) { .about-trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.about-trust-strip__item strong {
+  display: block;
+  font-size: 1.15rem;
+  color: var(--color-gold-light);
+  font-weight: 700;
+}
+.about-trust-strip__item span {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--color-text-dim);
+  margin-top: 0.2rem;
+}
+.about-trust-strip__item a { color: var(--color-gold-light); text-decoration: none; }
+.about-trust-strip__item a:hover { text-decoration: underline; }
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: var(--space-2);
+}
+.cta-alt {
+  margin: 0.75rem 0 0;
+  font-size: 0.88rem;
+  color: var(--color-text-dim);
+}
+.cta-alt a { color: var(--color-gold-light); text-underline-offset: 2px; }
+
+/* ---------- Floating WhatsApp quick-chat pill ---------- */
+.wa-fab {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.58rem 0.95rem;
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  border: 1px solid var(--color-gold);
+  border-radius: 999px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1;
+  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+.wa-fab img { display: block; width: 20px; height: 20px; object-fit: contain; flex: none; }
+.wa-fab:hover {
+  background: var(--color-gold);
+  color: var(--color-gold-ink);
+  border-color: var(--color-gold-light);
+  transform: translateY(-2px);
+}
+@media (max-width: 520px) {
+  .wa-fab { padding: 0.5rem 0.78rem; font-size: 0.79rem; min-height: 40px; }
+  .wa-fab img { width: 18px; height: 18px; }
+}
+body:has(.wa-fab) .site-footer { padding-bottom: calc(var(--space-4) + 4rem); }
+@media (prefers-reduced-motion: reduce) {
+  .wa-fab { transition: none; }
+}
+@media print {
+  .wa-fab { display: none !important; }
+}
+

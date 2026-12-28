@@ -79,4 +79,34 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
+
+  // Sitewide floating WhatsApp quick-chat pill (skipped on contact & warranty certs).
+  const path = window.location.pathname.toLowerCase();
+  const skipWaFab = path.endsWith("/contact.html") || path.includes("/warranty/");
+  if (!skipWaFab && !document.querySelector(".wa-fab")) {
+    const WA_NUM = "6587772248";
+    const assetPrefix = path.includes("/guides/") ? "../" : "";
+    let defaultMsg = "Hi BingAn PCs, I'd like a custom PC quote.\n\nGames / workload:\nBudget:\nMonitor (1080p / 1440p / 4K):";
+    if (path.endsWith("/student-pc-bundles.html")) {
+      defaultMsg = "Hi BingAn PCs, I'd like to ask about a School Ready PC bundle.\n\nCourse / workload:\nBudget:\nPreferred tier (Passion / Performance / Professional):";
+    }
+    const defaultUrl = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(defaultMsg)}`;
+
+    const fab = document.createElement("a");
+    fab.className = "wa-fab";
+    fab.href = window.__binganWhatsAppUrl || defaultUrl;
+    fab.target = "_blank";
+    fab.rel = "noopener noreferrer";
+    fab.setAttribute("aria-label", "Chat with BingAn PCs on WhatsApp");
+    fab.innerHTML = `<img src="${assetPrefix}assets/images/whatsapp.png" alt="" width="20" height="20" decoding="async" /><span>WhatsApp quote</span>`;
+
+    document.addEventListener("bingan:build-updated", (event) => {
+      if (event.detail?.waUrl) fab.href = event.detail.waUrl;
+    });
+    fab.addEventListener("click", () => {
+      if (window.__binganWhatsAppUrl) fab.href = window.__binganWhatsAppUrl;
+    });
+
+    document.body.append(fab);
+  }
 });

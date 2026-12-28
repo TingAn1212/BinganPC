@@ -12,6 +12,8 @@
   const title = document.getElementById("configure-title");
   const copyNote = document.getElementById("copy-note");
   const manualCopy = document.getElementById("manual-copy");
+  const whatsappLink = document.getElementById("whatsapp-quote");
+  const WHATSAPP_NUMBER = "6587772248";
   const names = { biscuit: "Biscuit", eclair: "Éclair", macaroon: "Macaroon" };
   let monitorId = "";
   const memory = Object.fromEntries(Object.keys(names).map((range) => [range, { model: 0 }]));
@@ -202,8 +204,13 @@
     return { name: `${names[range()]} ${build.name}`, lines, total };
   }
 
+  function buildSpecMessage({ name, lines, total }) {
+    return `Hi BingAn PCs, I'd like a fixed quote for ${name}.\n\n${lines.join("\n")}\n\nEstimated total: ${money(total)}`;
+  }
+
   function renderSummary() {
-    const { name, lines, total } = currentBuild();
+    const build = currentBuild();
+    const { name, lines, total } = build;
     summaryModel.textContent = name;
     summaryList.replaceChildren(...lines.map((line) => {
       const item = document.createElement("li");
@@ -211,6 +218,10 @@
       return item;
     }));
     summaryTotal.textContent = money(total);
+    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildSpecMessage(build))}`;
+    if (whatsappLink) whatsappLink.href = waUrl;
+    window.__binganWhatsAppUrl = waUrl;
+    document.dispatchEvent(new CustomEvent("bingan:build-updated", { detail: { waUrl } }));
     copyNote.hidden = true;
     manualCopy.hidden = true;
   }
@@ -237,8 +248,7 @@
   });
 
   document.getElementById("copy-spec").addEventListener("click", async () => {
-    const { name, lines, total } = currentBuild();
-    const spec = `Hi BingAn PCs, I'd like a quote for ${name}.\n\n${lines.join("\n")}\n\nEstimated total: ${money(total)}`;
+    const spec = buildSpecMessage(currentBuild());
     try {
       await navigator.clipboard.writeText(spec);
       copyNote.textContent = "Copied. Paste it into WhatsApp or email.";
