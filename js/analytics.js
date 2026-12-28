@@ -4,7 +4,7 @@
 (() => {
   const BINGAN_ANALYTICS = {
     gtmId: "GTM-M9PJ5653",
-    ga4Id: "", // Optional direct GA4 Measurement ID (e.g. "G-XXXXXXXXXX")
+    ga4Id: "G-D4GCJHKZMP", // Direct GA4 Measurement ID
     clarityId: "1007nwi7b6a",
   };
 
