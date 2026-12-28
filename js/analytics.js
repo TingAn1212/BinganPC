@@ -1,43 +1,58 @@
 /* BingAn PCs — analytics.js
-   Lightweight GA4 + Microsoft Clarity loader and conversion click tracking.
-   Safe silent no-op while IDs below are blank (zero external requests, zero console errors). */
+   Google Tag Manager + optional direct GA4 + Microsoft Clarity loader and conversion click tracking.
+   Safe silent no-op for any ID left blank. */
 (() => {
   const BINGAN_ANALYTICS = {
-    ga4Id: "",      // Paste GA4 Measurement ID here (e.g. "G-XXXXXXXXXX")
-    clarityId: "",  // Paste Microsoft Clarity Project ID here (e.g. "abcd1234ef")
+    gtmId: "GTM-M9PJ5653",
+    ga4Id: "", // Optional direct GA4 Measurement ID (e.g. "G-XXXXXXXXXX")
+    clarityId: "1007nwi7b6a",
   };
 
+  const gtmValid = /^GTM-[A-Z0-9]+$/i.test(BINGAN_ANALYTICS.gtmId);
   const ga4Valid = /^G-[A-Z0-9]+$/i.test(BINGAN_ANALYTICS.ga4Id);
   const clarityValid = /^[a-z0-9]+$/i.test(BINGAN_ANALYTICS.clarityId);
 
-  if (ga4Valid) {
+  if (gtmValid || ga4Valid) {
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
+  }
+
+  if (gtmValid) {
+    window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    const gtmScript = document.createElement("script");
+    gtmScript.async = true;
+    gtmScript.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(BINGAN_ANALYTICS.gtmId)}`;
+    document.head.append(gtmScript);
+  }
+
+  if (ga4Valid) {
     window.gtag("js", new Date());
     window.gtag("config", BINGAN_ANALYTICS.ga4Id, { anonymize_ip: true });
-
-    const s = document.createElement("script");
-    s.async = true;
-    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(BINGAN_ANALYTICS.ga4Id)}`;
-    document.head.append(s);
+    const gaScript = document.createElement("script");
+    gaScript.async = true;
+    gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(BINGAN_ANALYTICS.ga4Id)}`;
+    document.head.append(gaScript);
   }
 
   if (clarityValid) {
     window.clarity = window.clarity || function clarity() {
       (window.clarity.q = window.clarity.q || []).push(arguments);
     };
-    const c = document.createElement("script");
-    c.async = true;
-    c.src = `https://www.clarity.ms/tag/${encodeURIComponent(BINGAN_ANALYTICS.clarityId)}`;
-    document.head.append(c);
+    const clarityScript = document.createElement("script");
+    clarityScript.async = true;
+    clarityScript.src = `https://www.clarity.ms/tag/${encodeURIComponent(BINGAN_ANALYTICS.clarityId)}`;
+    document.head.append(clarityScript);
   }
 
   window.binganTrack = (eventName, params = {}) => {
     try {
-      if (typeof window.gtag === "function") {
+      if (Array.isArray(window.dataLayer)) {
+        window.dataLayer.push({ event: eventName, ...params });
+      }
+      if (ga4Valid && typeof window.gtag === "function") {
         window.gtag("event", eventName, params);
       }
-      if (typeof window.clarity === "function") {
+      if (clarityValid && typeof window.clarity === "function") {
         window.clarity("event", eventName);
       }
     } catch {

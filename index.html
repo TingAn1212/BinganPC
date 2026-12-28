@@ -29,7 +29,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48x48.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="css/styles.css?v=wa-social-3" />
+  <link rel="stylesheet" href="css/styles.css?v=ny-2027-1" />
   <link rel="stylesheet" href="css/ranges.css?v=2" />
   <link rel="stylesheet" href="css/game-picker.css?v=8" />
 
@@ -136,32 +136,6 @@
   }
   </script>
 
-  <style>
-    .holiday-windows-badge { display: none; }
-    .christmas .holiday-windows-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: .65rem;
-      margin-top: .9rem;
-      padding: .42rem .85rem .42rem .72rem;
-      border: 1px solid #f98080;
-      border-radius: 2rem;
-      background: linear-gradient(135deg, #b5212b, #8f1924);
-      color: #fff;
-      text-align: left;
-      text-decoration: none;
-      line-height: 1.2;
-      box-shadow: 0 3px 14px #55131c66;
-    }
-    .christmas .holiday-windows-badge:hover { background: #9b1d28; }
-    .holiday-windows-badge:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-    .holiday-windows-badge strong { display: block; font-size: .85rem; }
-    .holiday-windows-icon {
-      width: .95rem; height: .95rem; flex: none;
-      background: linear-gradient(90deg, transparent 44%, #a41f29 44% 56%, transparent 56%),
-        linear-gradient(transparent 44%, #a41f29 44% 56%, transparent 56%), #fff;
-    }
-  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -197,6 +171,20 @@
             <strong>Merry Christmas</strong>
             <span>from BingAn PCs</span>
           </p>
+          <div class="newyear-banner" hidden>
+            <span class="newyear-banner__kicker" id="ny-kicker">Countdown to <span id="ny-year">2027</span></span>
+            <div class="newyear-countdown" id="ny-countdown" aria-live="off">
+              <div class="newyear-unit"><strong id="ny-days">00</strong><span>Days</span></div>
+              <div class="newyear-unit"><strong id="ny-hours">00</strong><span>Hrs</span></div>
+              <div class="newyear-unit"><strong id="ny-mins">00</strong><span>Min</span></div>
+              <div class="newyear-unit"><strong id="ny-secs">00</strong><span>Sec</span></div>
+            </div>
+            <p class="newyear-celebrate" id="ny-celebrate" hidden>
+              <strong>Happy New Year 2027!</strong>
+              <span>1.1 New Year Drop · Ends 15 Jan</span>
+            </p>
+            <button type="button" class="newyear-motion" id="ny-motion">Pause fireworks</button>
+          </div>
           <span class="eyebrow">Custom PC workshop · Singapore</span>
           <h1>Gaming PCs,<br /> built by hand</h1>
           <p class="lead">Choose from eight models across Biscuit, Éclair and Macaroon. We assemble and test every PC in Singapore, then deliver and set it up at your desk.</p>
@@ -206,7 +194,7 @@
           </div>
           <a class="holiday-windows-badge" href="build.html#windows-setup">
             <span class="holiday-windows-icon" aria-hidden="true"></span>
-            <span><strong>Free Windows 11 activation</strong></span>
+            <span><strong>Free Windows 11 activation</strong><small class="holiday-windows-sub">New Year promo · included on every build</small></span>
             <span aria-hidden="true">→</span>
           </a>
         </div>
@@ -623,8 +611,8 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=wa-social-3"></script>
-  <script src="js/analytics.js?v=1" defer></script>
+  <script src="js/main.js?v=ny-2027-1"></script>
+  <script src="js/analytics.js?v=2" defer></script>
   <script src="js/build-catalog.js?v=15"></script>
   <script src="js/gaming-fps.js?v=1"></script>
   <script src="js/game-picker.js?v=12"></script>

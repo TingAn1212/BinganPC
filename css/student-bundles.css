@@ -1,86 +1,103 @@
-/* Student PC bundles page — professional white / light education theme */
+/* Student PC bundles page — warm cream (#ebe5d8) & crisp white alternating editorial theme
+   Palette harmonised with warranty.css (--warranty-paper #ebe5d8, --warranty-ink #1d1a16, bronze #5c4016). */
 body.student-page {
   color-scheme: light;
   --color-bg: #ffffff;
-  --color-surface: #f5f7fa;
+  --color-surface: #ebe5d8;
   --color-surface-raised: #ffffff;
-  --color-line: rgba(30, 58, 95, 0.18);
-  --color-line-soft: rgba(15, 23, 42, 0.09);
-  --color-text: #111827;
-  --color-text-dim: #4b5563;
-  --color-gold: #1e3a5f;
-  --color-gold-light: #152b47;
+  --color-line: #c6bca9;
+  --color-line-soft: rgba(92, 64, 22, 0.14);
+  --color-text: #1d1a16;
+  --color-text-dim: #594f43;
+  --color-gold: #5c4016;
+  --color-gold-light: #442f10;
   --color-gold-dark: #9a7215;
   --color-gold-ink: #ffffff;
   background-color: var(--color-bg);
   color: var(--color-text);
 }
 
-/* Header & navigation on light background */
+/* Header & navigation on frosted warm ivory */
 body.student-page .site-header {
-  background-color: rgba(255, 255, 255, 0.94);
-  border-block-end: 1px solid var(--color-line-soft);
+  background-color: rgba(247, 244, 236, 0.94);
+  border-block-end: 1px solid var(--color-line);
 }
 body.student-page .brand {
-  color: #0f172a;
+  color: #1d1a16;
 }
 body.student-page .brand span {
   color: #9a7215;
 }
 body.student-page .main-nav a {
-  color: #334155;
+  color: #463e34;
 }
 body.student-page .main-nav a:hover {
-  color: #1e3a5f;
-  background-color: rgba(30, 58, 95, 0.07);
+  color: #1d1a16;
+  background-color: rgba(92, 64, 22, 0.08);
 }
 body.student-page .main-nav a[aria-current="page"] {
-  color: #1e3a5f;
-  background-color: rgba(30, 58, 95, 0.1);
+  color: #5c4016;
+  background-color: rgba(154, 114, 21, 0.14);
   font-weight: 600;
 }
 body.student-page .nav-toggle button {
-  border-color: rgba(15, 23, 42, 0.18);
+  border-color: var(--color-line);
   background-color: #ffffff;
 }
 body.student-page .nav-arrow {
-  filter: invert(1) brightness(0.35);
+  filter: invert(1) brightness(0.28);
 }
 @media (max-width: 940px) {
   body.student-page .main-nav {
-    background-color: #ffffff;
-    border-color: rgba(15, 23, 42, 0.14);
-    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
+    background-color: #faf7f0;
+    border-color: var(--color-line);
+    box-shadow: 0 14px 36px rgba(29, 26, 22, 0.14);
   }
 }
 
-/* Breadcrumbs & Hero */
+/* Breadcrumbs & Warm Cream Hero */
+body.student-page .breadcrumbs {
+  max-width: none;
+  padding-inline: var(--space-3);
+  background-color: #ebe5d8;
+}
+body.student-page .breadcrumbs ol {
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
 body.student-page .breadcrumbs a {
-  color: #4b5563;
+  color: #594f43;
 }
 body.student-page .breadcrumbs a:hover {
-  color: #1e3a5f;
+  color: #1d1a16;
 }
 body.student-page .breadcrumbs [aria-current="page"] {
-  color: #1e3a5f;
+  color: #5c4016;
   font-weight: 600;
 }
 body.student-page .breadcrumbs li + li::before {
-  color: #94a3b8;
+  color: #9a8d78;
 }
 body.student-page .hero {
-  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
-  border-bottom: 1px solid var(--color-line-soft);
+  background: linear-gradient(180deg, #ebe5d8 0%, #f5f1e6 100%);
+  border-bottom: 1px solid #d5cbb8;
 }
 body.student-page .hero h1 {
   background: none;
   -webkit-background-clip: border-box;
   background-clip: border-box;
-  -webkit-text-fill-color: #0f172a;
-  color: #0f172a;
+  -webkit-text-fill-color: #1d1a16;
+  color: #1d1a16;
 }
 body.student-page .lead {
-  color: #475569;
+  color: #594f43;
+}
+body.student-page .eyebrow {
+  color: #9a7215;
+}
+body.student-page .section-alt {
+  background-color: #ebe5d8;
+  border-block: 1px solid #d5cbb8;
 }
 
 .student-season-pill {
@@ -88,15 +105,16 @@ body.student-page .lead {
   align-items: center;
   gap: 0.4rem;
   margin-bottom: var(--space-2);
-  padding: 0.36rem 0.9rem;
-  border: 1px solid rgba(30, 58, 95, 0.22);
+  padding: 0.36rem 0.95rem;
+  border: 1px solid #b89b63;
   border-radius: 999px;
-  background-color: #eef2f7;
-  color: #1e3a5f;
+  background-color: #ffffff;
+  color: #5c4016;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  box-shadow: 0 2px 8px rgba(29, 26, 22, 0.06);
 }
 
 .student-trust-row {
@@ -107,9 +125,9 @@ body.student-page .lead {
   margin: var(--space-3) auto 0;
   padding: var(--space-2) var(--space-3);
   background-color: #ffffff;
-  border: 1px solid rgba(15, 23, 42, 0.09);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius);
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 6px 20px rgba(29, 26, 22, 0.06);
 }
 @media (max-width: 800px) {
   .student-trust-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -117,23 +135,23 @@ body.student-page .lead {
 .student-trust-row__item strong {
   display: block;
   font-size: 0.92rem;
-  color: #0f172a;
+  color: #1d1a16;
 }
 .student-trust-row__item span {
   display: block;
   margin-top: 0.15rem;
   font-size: 0.8rem;
-  color: #4b5563;
+  color: #594f43;
 }
 .student-trust-row__item a {
-  color: #1e3a5f;
+  color: #5c4016;
   text-decoration: none;
 }
 .student-trust-row__item a:hover {
   text-decoration: underline;
 }
 
-/* Cards & grids */
+/* Cards & alternating band contrast */
 .card-grid--2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -142,15 +160,20 @@ body.student-page .lead {
 }
 
 body.student-page .card {
+  background-color: #faf7f0;
+  border: 1px solid #dfd6c3;
+  box-shadow: 0 4px 14px rgba(29, 26, 22, 0.04);
+}
+body.student-page .section-alt .card {
   background-color: #ffffff;
-  border: 1px solid rgba(15, 23, 42, 0.09);
-  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+  border: 1px solid var(--color-line);
+  box-shadow: 0 8px 24px rgba(29, 26, 22, 0.08);
 }
 body.student-page .card h3 {
-  color: #0f172a;
+  color: #1d1a16;
 }
 body.student-page .card p {
-  color: #475569;
+  color: #594f43;
 }
 
 .student-card {
@@ -161,8 +184,8 @@ body.student-page .card p {
   flex-direction: column;
 }
 .student-card--featured {
-  border-color: rgba(154, 114, 21, 0.55) !important;
-  box-shadow: 0 10px 28px rgba(30, 58, 95, 0.1) !important;
+  border-color: #9a7215 !important;
+  box-shadow: 0 12px 30px rgba(92, 64, 22, 0.14) !important;
 }
 .student-card__tag {
   position: absolute;
@@ -177,13 +200,13 @@ body.student-page .card p {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.22);
+  box-shadow: 0 4px 10px rgba(29, 26, 22, 0.22);
 }
 .student-card .card-media {
   position: relative;
   margin: 0 calc(-1 * var(--space-3)) var(--space-3);
   overflow: hidden;
-  background-color: #eef2f7;
+  background-color: #e3dac7;
 }
 .student-card .card-media img {
   width: 100%;
@@ -200,15 +223,15 @@ body.student-page .card p {
 }
 
 .student-card__price {
-  color: #1e3a5f !important;
+  color: #5c4016 !important;
   font-weight: 800;
-  font-size: 1.5rem;
+  font-size: 1.55rem;
   line-height: 1.15;
   margin: 0 0 var(--space-1);
   font-variant-numeric: tabular-nums;
 }
 .student-card__spec {
-  color: #0f172a !important;
+  color: #1d1a16 !important;
   font-size: 0.92rem;
   font-weight: 600;
   margin: 0 0 0.65rem;
@@ -228,79 +251,83 @@ body.student-page .card p {
   align-items: flex-start;
   gap: 0.5rem;
   margin-top: var(--space-3);
-  padding: 0.65rem 0.9rem;
-  border-left: 3px solid #1e3a5f;
+  padding: 0.68rem 0.95rem;
+  border-left: 3px solid #9a7215;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   background: #ffffff;
-  color: #4b5563;
+  color: #594f43;
   font-size: 0.83rem;
   line-height: 1.5;
   text-align: left;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 2px 6px rgba(29, 26, 22, 0.05);
 }
 .image-note::before {
   content: "ⓘ";
   flex: 0 0 auto;
   font-style: normal;
-  color: #1e3a5f;
+  color: #9a7215;
   line-height: 1.4;
 }
 
-/* Light buttons, CTA band, footer & floating WhatsApp pill */
+/* Editorial buttons, CTA band, footer & floating WhatsApp pill */
 body.student-page .btn-primary {
-  background-color: #1e3a5f;
-  border-color: #1e3a5f;
-  color: #ffffff;
+  background-color: #241c13;
+  border-color: #9a7215;
+  color: #f8eed3;
 }
 body.student-page .btn-primary:hover {
-  background-color: #152b47;
-  border-color: #152b47;
+  background-color: #3c2d19;
+  border-color: #b88c22;
   color: #ffffff;
 }
 body.student-page .btn-outline {
-  color: #1e3a5f;
-  border-color: rgba(30, 58, 95, 0.35);
+  color: #5c4016;
+  border-color: #9c8662;
   background-color: #ffffff;
 }
 body.student-page .btn-outline:hover {
-  background-color: #eef2f7;
-  border-color: #1e3a5f;
-  color: #152b47;
+  background-color: #dfd3bc;
+  border-color: #5c4016;
+  color: #1d1a16;
 }
 body.student-page .section-cta {
-  background: linear-gradient(180deg, #f5f7fa 0%, #eef2f7 100%);
-  border-top: 1px solid var(--color-line-soft);
+  background: linear-gradient(180deg, #e3dac7 0%, #ebe5d8 100%);
+  border-top: 1px solid #d5cbb8;
 }
 body.student-page .footnote {
-  color: #4b5563;
+  color: #594f43;
+}
+body.student-page .footnote a {
+  color: #5c4016;
+  font-weight: 600;
 }
 body.student-page .site-footer {
-  background-color: #f8fafc;
-  color: #475569;
-  border-top: 1px solid var(--color-line-soft);
+  background-color: #f5f1e6;
+  color: #594f43;
+  border-top: 1px solid #d5cbb8;
 }
 body.student-page .brand-footer {
-  color: #0f172a;
+  color: #1d1a16;
 }
 body.student-page .brand-footer span {
   color: #9a7215;
 }
 body.student-page .footer-nav a {
-  color: #475569;
+  color: #594f43;
 }
 body.student-page .footer-nav a:hover {
-  color: #1e3a5f;
+  color: #1d1a16;
 }
 body.student-page .wa-fab {
   background: #ffffff;
-  color: #111827;
-  border-color: #15803d;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+  color: #1d1a16;
+  border-color: #5c4016;
+  box-shadow: 0 8px 24px rgba(29, 26, 22, 0.16);
 }
 body.student-page .wa-fab:hover {
-  background: #15803d;
+  background: #5c4016;
   color: #ffffff;
-  border-color: #15803d;
+  border-color: #5c4016;
 }
 
 @media (prefers-reduced-motion: reduce) {

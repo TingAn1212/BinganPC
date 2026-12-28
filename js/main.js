@@ -2,8 +2,10 @@
    Entry point for site behavior. Keep individual features in separate files
    (see js/modules/) and import or include them here as the site grows. */
 
-// Seasonal Christmas theme runs automatically every year from 1 Dec to 26 Dec (inclusive) SGT.
-// Preview anytime with ?season=christmas, or suppress during December with ?season=off.
+// Seasonal themes (Singapore time UTC+8):
+// - Christmas: 1 Dec – 26 Dec (inclusive). Preview with ?season=christmas.
+// - New Year: 27 Dec – 15 Jan (inclusive). Preview with ?season=newyear.
+// Pass ?season=off to suppress seasonal effects.
 const pagePath = window.location.pathname.toLowerCase();
 const isStudentPage = pagePath.endsWith("/student-pc-bundles.html");
 const seasonParam = new URLSearchParams(window.location.search).get("season");
@@ -11,13 +13,22 @@ const sgtNow = new Date(Date.now() + 8 * 60 * 60 * 1000);
 const sgtMonth = sgtNow.getUTCMonth() + 1;
 const sgtDay = sgtNow.getUTCDate();
 const inChristmasWindow = sgtMonth === 12 && sgtDay >= 1 && sgtDay <= 26;
-const showChristmas = seasonParam === "christmas" || (seasonParam !== "off" && inChristmasWindow && !isStudentPage);
+const inNewYearWindow = (sgtMonth === 12 && sgtDay >= 27) || (sgtMonth === 1 && sgtDay <= 15);
+const showChristmas = seasonParam === "christmas" || (seasonParam !== "off" && seasonParam !== "newyear" && inChristmasWindow && !isStudentPage);
+const showNewYear = seasonParam === "newyear" || (seasonParam !== "off" && seasonParam !== "christmas" && inNewYearWindow && !isStudentPage);
 if (showChristmas) {
   document.documentElement.classList.add("christmas");
   document.querySelector(".christmas-greeting")?.removeAttribute("hidden");
   const winterScript = document.createElement("script");
   winterScript.src = new URL("christmas.js?v=winter-2026-7", document.currentScript.src);
   document.head.append(winterScript);
+} else if (showNewYear) {
+  document.documentElement.classList.add("newyear");
+  document.querySelector(".newyear-banner")?.removeAttribute("hidden");
+  const nyScript = document.createElement("script");
+  nyScript.src = new URL("newyear.js?v=ny-2027-1", document.currentScript.src);
+  nyScript.defer = true;
+  document.head.append(nyScript);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
