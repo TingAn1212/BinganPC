@@ -16,7 +16,7 @@
 .range { display: flex; cursor: pointer; position: relative; min-width: 0; }
 .range__card { display: flex; flex-direction: column; width: 100%; background: var(--color-surface); border: 1px solid var(--range-border); border-radius: var(--range-radius); overflow: hidden; }
 .range input:focus-visible + .range__card { outline: 3px solid var(--color-gold); outline-offset: 4px; }
-.range__visual { position: relative; display: block; aspect-ratio: 4 / 3; background: var(--color-surface-raised); border-bottom: 3px solid var(--range-color); }
+.range__visual { position: relative; display: block; aspect-ratio: 1 / 1; background: var(--color-surface-raised); border-bottom: 3px solid var(--range-color); }
 .range__visual img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .range__body { display: flex; flex: 1; flex-direction: column; padding: clamp(.9rem, 2vw, 1.4rem); }
 .range__identity { display: flex; align-items: center; gap: .55rem; line-height: 1; margin-bottom: .65rem; }
@@ -79,11 +79,15 @@
 }
 @media (max-width: 740px) {
   .range-grid { grid-template-columns: 1fr; gap: .75rem; }
-  .range__card { display: grid; grid-template-columns: 34% minmax(0, 1fr); }
-  .range__visual { aspect-ratio: auto; border-bottom: 0; border-right: 3px solid var(--range-color); }
+  .range__card { display: grid; grid-template-columns: 144px minmax(0, 1fr); align-items: stretch; }
+  .range__visual { aspect-ratio: auto; min-width: 0; height: 100%; overflow: hidden; border-bottom: 0; border-right: 3px solid var(--range-color); }
   .range__visual img { object-fit: cover; }
-  .range__hardware { margin-bottom: .62rem; }
-  .range__bottom { padding-top: .48rem; }
+  .range__body { min-width: 0; padding: .75rem .85rem; }
+  .range__identity { margin-bottom: .35rem; }
+  .range__identity strong { font-size: 1.45rem; }
+  .range__pitch { font-size: .86rem; }
+  .range__hardware { font-size: .74rem; margin: .25rem 0 .5rem; }
+  .range__bottom { padding-top: .4rem; }
 }
 
 .build-intro__proof {
