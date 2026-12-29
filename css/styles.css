@@ -1473,6 +1473,30 @@ body:has(.wa-fab) .site-footer { padding-bottom: calc(var(--space-4) + 4rem); }
   .newyear-countdown { gap: 0.35rem; }
   .newyear-unit { min-width: 3.15rem; padding: 0.36rem 0.38rem; }
 }
+@media (min-width: 720px) {
+  .hero--home .hero-home-copy h1 br {
+    display: none;
+  }
+  .hero--home .hero-home-copy .lead {
+    max-width: 64ch;
+  }
+  .newyear-banner:not([hidden]) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    width: min(100%, 760px);
+    padding: 0.7rem 1.35rem;
+  }
+  .newyear-unit {
+    min-width: 4rem;
+  }
+  .newyear-celebrate {
+    flex: 1 1 auto;
+    text-align: left;
+  }
+}
 
 
 
