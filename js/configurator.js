@@ -140,7 +140,7 @@
       }
       const hint = document.createElement("p");
       hint.className = "build-hint";
-      hint.textContent = `Bench diagnosis is ${money(catalog.biscuit.diagnostics)} outside warranty.`;
+      hint.textContent = `CPU and GPU are tested repurposed parts; all other parts are new. Bench diagnosis is ${money(catalog.biscuit.diagnostics)} outside warranty.`;
       coverage.append(hint);
     } else {
       const hint = document.createElement("p");
@@ -183,6 +183,7 @@
     if (range() === "biscuit") {
       specs.push(selected.waterCooling ? catalog.biscuit.cases[1] : biscuitCase(picked("case")));
       if (!selected.waterCooling) specs.push("Air cooling");
+      specs.push("Repurposed CPU & GPU (tested)");
     } else {
       specs.push(catalog.standardCases[range()]);
     }

@@ -1,7 +1,13 @@
 /* BingAn PCs — analytics.js
    Google Tag Manager + optional direct GA4 + Microsoft Clarity loader and conversion click tracking.
-   Safe silent no-op for any ID left blank. */
+   Safe silent no-op for any ID left blank or on non-production hostnames (preview/localhost). */
 (() => {
+  const PROD_HOSTS = new Set(["binganpc.com", "www.binganpc.com"]);
+  if (!PROD_HOSTS.has(window.location.hostname.toLowerCase())) {
+    window.binganTrack = () => {};
+    return;
+  }
+
   const BINGAN_ANALYTICS = {
     gtmId: "GTM-M9PJ5653",
     ga4Id: "G-D4GCJHKZMP", // Direct GA4 Measurement ID
