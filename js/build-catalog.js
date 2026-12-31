@@ -4,7 +4,7 @@ const BUILD_CATALOG = {
     "biscuit": [
       {
         "name": "Lite",
-        "gpu": "RTX 3060",
+        "gpu": "RTX 2070 Super 8GB",
         "cpu": "Ryzen 5 3600",
         "ram": "16GB DDR4",
         "storage": "1TB NVMe",
