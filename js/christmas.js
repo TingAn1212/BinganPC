@@ -1,4 +1,5 @@
 (() => {
+  const isZh = window.location.pathname.startsWith("/zh/");
   for (const image of document.querySelectorAll(".brand > img, .hero-mark > img")) {
     const logo = document.createElement("span");
     logo.className = "christmas-logo";
@@ -391,7 +392,7 @@
   function syncMotion() {
     cancelAnimationFrame(frame);
     previous = undefined;
-    toggle.textContent = running ? "Pause snow" : "Start snow";
+    toggle.textContent = isZh ? (running ? "暂停飘雪" : "开启飘雪") : (running ? "Pause snow" : "Start snow");
     draw();
     if (running && !document.hidden) frame = requestAnimationFrame(animate);
   }

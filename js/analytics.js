@@ -85,7 +85,7 @@
       window.binganTrack("whatsapp_quote_click", { placement, page });
     } else if (href.includes("carousell.sg")) {
       window.binganTrack("carousell_click", { page });
-    } else if (target.classList.contains("build-card__link") || href.includes("build.html")) {
+    } else if (target.classList.contains("build-card__link") || (href.includes("build.html") || href.includes("定制装机"))) {
       window.binganTrack("configure_click", { page, target: href });
     }
   });

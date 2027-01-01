@@ -1,5 +1,24 @@
 /* Prices and model IDs are shared with Build Yours. */
+const ZH_NOTES = { "Published test": "公开实测", "Estimate": "预估", "Native": "原生" };
+const ZH_BENCH = {
+  "DLSS 4.5 Quality": "DLSS 4.5 画质",
+  "DLSS Quality": "DLSS 画质",
+  "DLSS Balanced": "DLSS 均衡",
+  "DLSS 4 Quality": "DLSS 4 画质",
+  "DLSS Quality · 4× frame generation": "DLSS 画质 · 4× 帧生成",
+  "Ultra preset in Cinder City, ray tracing off. Ryzen 7 9850X3D test PC.": "Cinder City 极致画质，关闭光追，Ryzen 7 9850X3D 测试平台。",
+  "Ultra preset. DontLag models quality upscaling with a Ryzen 7 9800X3D.": "极致画质。DontLag 基于 Ryzen 7 9800X3D 建模推算画质档超分成绩。",
+  "Extreme preset. Ray tracing and frame generation off.": "极限画质，关闭光追与帧生成。",
+  "Ultra preset. Frame generation off. Core i9-14900K test PC. The RTX 5080 test used an OC model.": "极致画质，关闭帧生成，Core i9-14900K 测试平台；RTX 5080 采用超频版。",
+  "DX12 High preset. Test PC uses a Ryzen 9 7950X3D.": "DX12 高画质，Ryzen 9 7950X3D 测试平台。",
+  "Ultra preset. Frame generation off. Test PC has 32 GB of RAM.": "极致画质，关闭帧生成，测试平台为 32GB 内存。",
+  "Extreme preset with ray tracing. Frame generation off. Ryzen 7 9800X3D test PC.": "极限画质开启光追，关闭帧生成，Ryzen 7 9800X3D 测试平台。",
+  "Extreme preset with ray tracing. Ryzen 7 9800X3D test PC.": "极限画质开启光追，Ryzen 7 9800X3D 测试平台。",
+};
 (() => {
+  const isZh = window.location.pathname.startsWith("/zh/");
+  const L = (en, zh) => (isZh ? zh : en);
+  const buildPath = isZh ? "/zh/定制装机.html" : "/build.html";
   const controls = document.getElementById("game-picker-controls");
   const gameSelect = document.getElementById("game-title");
   const resolution = document.getElementById("game-resolution");
@@ -121,8 +140,8 @@
     if (group.children.length) gameSelect.append(group);
   }
 
-  addGames("Esports and competitive", (game) => competitive.has(game.name));
-  addGames("AAA and racing", (game) => !competitive.has(game.name));
+  addGames(L("Esports and competitive", "电竞与竞技游戏"), (game) => competitive.has(game.name));
+  addGames(L("AAA and racing", "3A 大作与竞速游戏"), (game) => !competitive.has(game.name));
   gameSelect.value = games.some((game) => game.name === "Valorant") ? "Valorant" : games[0].name;
   const lowerFps = (result) => Number.parseFloat(result.fps);
 
@@ -135,12 +154,12 @@
 
   function renderPick(card, prefix, build, linkId, unit) {
     const mark = card.querySelector(".game-pick__mark");
-    mark.src = `assets/icons/${marks[build.range]}.svg?v=2`;
+    mark.src = `/assets/icons/${marks[build.range]}.svg?v=2`;
     card.dataset.range = build.range;
     byId(`${prefix}-name`).textContent = build.name;
     byId(`${prefix}-fps`).textContent = build.fps;
     card.querySelector(".game-pick__unit").textContent = unit;
-    byId(`${prefix}-evidence`).textContent = `${build.mode} · ${build.evidence}`;
+    byId(`${prefix}-evidence`).textContent = `${build.mode} · ${L(build.evidence, ZH_NOTES[build.evidence] || build.evidence)}`;
     byId(`${prefix}-detail`).textContent = `${build.gpu} · ${money(build.price)}`;
     const settings = byId(`${prefix}-settings`);
     settings.hidden = !build.source && build.range !== "biscuit";
@@ -151,7 +170,7 @@
     }
     if (build.range === "biscuit") {
       if (build.source) settings.append(" · ");
-      settings.append(`Plan for ${build.planningFps} FPS.`);
+      settings.append(L(`Plan for ${build.planningFps} FPS.`, `规划按 ${build.planningFps} FPS 计算。`));
     }
     byId(linkId).href = build.href;
   }
@@ -168,7 +187,7 @@
         : game.sources.find((source) => source.id === entry.measurement && !fps.includes("–"));
       const mode = dlssFps
         ? (Array.isArray(test.mode) ? test.mode[resolutionIndex] : test.mode)
-        : "Native";
+        : L("Native", "原生");
       const benchmarkFps = Number.parseFloat(fps);
       const planningFps = range === "biscuit"
         ? Math.floor(benchmarkFps * biscuitPlanningFactor)
@@ -177,8 +196,8 @@
         name: `${ranges[range]} ${build.name}`, gpu: entry.gpu, range,
         price: build.price, fps, planningFps, mode, source,
         setup: dlssFps ? test.setup : undefined,
-        evidence: source && !(dlssFps && test.estimated) ? "Published test" : "Estimate",
-        href: `build.html?range=${range}&model=${model}`,
+        evidence: source && !(dlssFps && test.estimated) ? L("Published test", "公开实测") : L("Estimate", "预估"),
+        href: `${buildPath}?range=${range}&model=${model}`,
       }];
     }).sort((a, b) => a.price - b.price);
   }
@@ -192,22 +211,23 @@
       row.querySelector(".game-fps").textContent = `${build.fps} ${unit}`;
       const fit = row.querySelector(".game-target-fit");
       const meetsTarget = build.planningFps >= goal;
-      const fitLabel = meetsTarget ? "Meets target" : "Below target";
-      fit.textContent = build.range === "biscuit" ? `${fitLabel} · plan for ${build.planningFps} FPS` : fitLabel;
+      const fitLabel = meetsTarget ? L("Meets target", "达到目标") : L("Below target", "低于目标");
+      fit.textContent = build.range === "biscuit" ? `${fitLabel} · ${L(`plan for ${build.planningFps} FPS`, `规划按 ${build.planningFps} FPS`)}` : fitLabel;
       fit.dataset.meets = meetsTarget;
       const evidence = row.querySelector(".game-evidence");
       evidence.textContent = `${build.mode} · `;
       if (build.source) {
-        const link = sourceLink(build.source, build.evidence);
-        link.setAttribute("aria-label", `${build.evidence} for ${build.name} from ${build.source.publisher}`);
+        const evidenceLabel = L(build.evidence, ZH_NOTES[build.evidence] || build.evidence);
+        const link = sourceLink(build.source, evidenceLabel);
+        link.setAttribute("aria-label", L(`${build.evidence} for ${build.name} from ${build.source.publisher}`, `${evidenceLabel}：${build.name}，来源 ${build.source.publisher}`));
         evidence.append(link);
       } else {
-        evidence.append(build.evidence);
+        evidence.append(L(build.evidence, ZH_NOTES[build.evidence] || build.evidence));
       }
       row.querySelector(".game-price").textContent = money(build.price);
       const link = row.querySelector(".game-link");
       link.href = build.href;
-      link.setAttribute("aria-label", `Configure ${build.name}`);
+      link.setAttribute("aria-label", L(`Configure ${build.name}`, `配置 ${build.name}`));
       return row;
     }));
   }
@@ -227,13 +247,13 @@
 
   function render() {
     const game = games.find((entry) => entry.name === gameSelect.value);
-    badge.src = `assets/icons/games/${gameIcons[game.name]}`;
+    badge.src = `/assets/icons/games/${gameIcons[game.name]}`;
     updatePresets(game);
 
     const generated = frameGen.value === "4x";
     const benchmark = dlssBenchmarks[game.name]?.[generated ? "extreme-rt-4x" : preset.value];
     const test = Array.isArray(benchmark) ? benchmark[resolution.selectedIndex] : benchmark;
-    const unit = generated ? "displayed FPS" : "FPS";
+    const unit = generated ? L("displayed FPS", "显示帧率") : "FPS";
     const nativeColumn = Number(resolution.value) + nativePresets[preset.value];
     const goal = Number(target.value);
     const builds = getBuilds(game, test, resolution.selectedIndex, nativeColumn);
@@ -246,7 +266,7 @@
       && build.evidence === match.evidence
       && lowerFps(build) - lowerFps(match) >= lowerFps(match) * minimumUpgradeGain);
 
-    byId("game-result-label").textContent = match ? `Lowest price for ${goal} ${unit}` : "Fastest listed option";
+    byId("game-result-label").textContent = match ? L(`Lowest price for ${goal} ${unit}`, `达到 ${goal} ${unit} 的最低价方案`) : L("Fastest listed option", "列表中性能最强方案");
     renderPick(byId("game-pick"), "game-result", selection, "game-configure", unit);
 
     const upgrade = byId("game-upgrade");
@@ -255,8 +275,8 @@
       renderPick(upgrade, "game-upgrade", next, "game-upgrade-configure", unit);
       const gain = format.format(lowerFps(next) - lowerFps(match));
       const extra = money(next.price - match.price);
-      const basis = next.fps.includes("–") ? " at the low end" : "";
-      byId("game-upgrade-delta").textContent = `+${gain} ${unit}${basis} for ${extra} more`;
+      const basis = next.fps.includes("–") ? L(" at the low end", "（按预估区间下限）") : "";
+      byId("game-upgrade-delta").textContent = L(`+${gain} ${unit}${basis} for ${extra} more`, `+${gain} ${unit}${basis}，多花 ${extra}`);
     }
     renderRows(results, builds, selection, goal, unit);
     document.getElementById("game-scene").textContent = game.scene;
@@ -268,6 +288,19 @@
       item.append(link, ` — ${source.note}`);
       return item;
     }));
+  }
+
+  if (isZh) {
+    for (const benchmark of Object.values(dlssBenchmarks)) {
+      for (const entry of Object.values(benchmark)) {
+        const list = Array.isArray(entry) ? entry : [entry];
+        for (const item of list) {
+          if (item.setup) item.setup = ZH_BENCH[item.setup] || item.setup;
+          if (Array.isArray(item.mode)) item.mode = item.mode.map((m) => ZH_BENCH[m] || m);
+          else if (typeof item.mode === "string") item.mode = ZH_BENCH[item.mode] || item.mode;
+        }
+      }
+    }
   }
 
   controls.addEventListener("change", render);

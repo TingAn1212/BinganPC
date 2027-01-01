@@ -116,3 +116,13 @@ const BUILD_CATALOG = {
     "ram": 30000
   }
 };
+
+if (window.location.pathname.startsWith("/zh/")) {
+  const zhLabels = {
+    "1440p-180hz": "1440p（俗称 2K）180Hz 显示器",
+    "1440p-oled-240hz": "1440p（俗称 2K）OLED 240Hz 显示器",
+  };
+  for (const monitor of BUILD_CATALOG.monitors) {
+    if (zhLabels[monitor.id]) monitor.label = zhLabels[monitor.id];
+  }
+}

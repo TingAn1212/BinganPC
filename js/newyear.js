@@ -2,6 +2,7 @@
    Live user-local countdown to Jan 1 + tasteful celebratory fireworks canvas.
    Respects prefers-reduced-motion, document visibility, and user pause toggle. */
 (() => {
+  const isZh = window.location.pathname.startsWith("/zh/");
   const banner = document.querySelector(".newyear-banner");
   const countdownEl = document.getElementById("ny-countdown");
   const celebrateEl = document.getElementById("ny-celebrate");
@@ -28,7 +29,7 @@
       countdownEl.hidden = true;
       if (celebrateEl) {
         const strong = celebrateEl.querySelector("strong");
-        if (strong) strong.textContent = `Happy New Year ${year}!`;
+        if (strong) strong.textContent = isZh ? `${year} 新年快乐！` : `Happy New Year ${year}!`;
         celebrateEl.hidden = false;
       }
       if (!celebrated) {
@@ -48,7 +49,7 @@
       countdownEl.hidden = true;
       if (celebrateEl) {
         const strong = celebrateEl.querySelector("strong");
-        if (strong) strong.textContent = `Happy New Year ${targetYear}!`;
+        if (strong) strong.textContent = isZh ? `${targetYear} 新年快乐！` : `Happy New Year ${targetYear}!`;
         celebrateEl.hidden = false;
       }
       if (!celebrated) {
@@ -240,7 +241,7 @@
 
   function syncButton() {
     if (!motionBtn) return;
-    motionBtn.textContent = running ? "Pause fireworks" : "Play fireworks";
+    motionBtn.textContent = isZh ? (running ? "暂停烟花" : "播放烟花") : (running ? "Pause fireworks" : "Play fireworks");
     motionBtn.setAttribute("aria-pressed", running ? "false" : "true");
   }
 

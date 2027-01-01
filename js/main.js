@@ -6,6 +6,7 @@
 // - Christmas: 1 Dec – 26 Dec (inclusive). Preview with ?season=christmas.
 // - New Year: 27 Dec – 15 Jan (inclusive). Preview with ?season=newyear.
 // Pass ?season=off to suppress seasonal effects.
+const isZh = window.location.pathname.startsWith("/zh/");
 const pagePath = window.location.pathname.toLowerCase();
 const isStudentPage = pagePath.endsWith("/student-pc-bundles.html");
 const seasonParam = new URLSearchParams(window.location.search).get("season");
@@ -99,11 +100,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Sitewide floating WhatsApp quick-chat pill (skipped on contact & warranty certs).
   const path = window.location.pathname.toLowerCase();
-  const skipWaFab = path.endsWith("/contact.html") || path.includes("/warranty/");
+  const skipWaFab = path.endsWith("/contact.html") || path.endsWith("/联系我们.html") || path.includes("/warranty/");
   if (!skipWaFab && !document.querySelector(".wa-fab")) {
     const WA_NUM = "6587772248";
-    const assetPrefix = path.includes("/guides/") ? "../" : "";
-    let defaultMsg = "Hi BingAn PCs, I'd like a custom PC quote.\n\nGames / workload:\nBudget:\nMonitor (1080p / 1440p / 4K):";
+    let defaultMsg = isZh
+      ? "您好 BingAn PCs，我想咨询定制电脑报价。\n\n常玩的游戏 / 用途：\n预算：\n显示器（1080p / 1440p / 4K）："
+      : "Hi BingAn PCs, I'd like a custom PC quote.\n\nGames / workload:\nBudget:\nMonitor (1080p / 1440p / 4K):";
     if (path.endsWith("/student-pc-bundles.html")) {
       defaultMsg = "Hi BingAn PCs, I'd like to ask about the 2027 New Year / Term Start School Ready PC bundle.\n\nCourse / workload:\nBudget:\nPreferred tier (Passion / Performance / Professional):";
     }
@@ -114,8 +116,8 @@ document.addEventListener("DOMContentLoaded", () => {
     fab.href = window.__binganWhatsAppUrl || defaultUrl;
     fab.target = "_blank";
     fab.rel = "noopener noreferrer";
-    fab.setAttribute("aria-label", "Chat with BingAn PCs on WhatsApp");
-    fab.innerHTML = `<img src="${assetPrefix}assets/images/whatsapp.png" alt="" width="20" height="20" decoding="async" /><span>WhatsApp quote</span>`;
+    fab.setAttribute("aria-label", L("Chat with BingAn PCs on WhatsApp", "在 WhatsApp 联系 BingAn PCs"));
+    fab.innerHTML = `<img src="/assets/images/whatsapp.png" alt="" width="20" height="20" decoding="async" /><span>${L("WhatsApp quote", "WhatsApp 报价")}</span>`;
 
     document.addEventListener("bingan:build-updated", (event) => {
       if (event.detail?.waUrl) fab.href = event.detail.waUrl;
